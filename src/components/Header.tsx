@@ -1,47 +1,76 @@
 "use client";
 
-import { Button } from "./ui/Button";
+import { useEffect, useState } from "react";
 import { SiscomLogo } from "./SiscomLogo";
 import { useGrowthCartOptional } from "@/lib/growth-cart";
+
+const LINKS = [
+  ["/#how-it-works", "How it works"],
+  ["/#infrastructure", "Infrastructure"],
+  ["/#financing", "Financing"],
+  ["/#wasp", "WASP billing"],
+] as const;
+
+function goToHash(href: string) {
+  const hash = href.includes("#") ? href.slice(href.indexOf("#")) : "";
+  if (!hash || hash === "#") return false;
+  const id = hash.slice(1);
+  const el = document.getElementById(id);
+  if (!el) return false;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.replaceState(null, "", hash);
+  return true;
+}
 
 export function Header() {
   const growth = useGrowthCartOptional();
   const count = growth?.cart.length ?? 0;
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-steel bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <SiscomLogo priority />
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070c]">
+      <div className="mx-auto grid h-14 max-w-[1200px] grid-cols-[1fr_auto] items-center gap-3 px-4 sm:h-16 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:h-[72px]">
+        <div className="min-w-0 justify-self-start">
+          <SiscomLogo priority className="!h-7 sm:!h-9" />
+        </div>
 
-        <nav className="hidden items-center gap-6 md:flex">
-          <a
-            href="/#how-it-works"
-            className="text-nav text-[#353535] hover:text-siscom"
-          >
-            How it works
-          </a>
-          <a
-            href="/#infrastructure"
-            className="text-nav text-[#353535] hover:text-siscom"
-          >
-            Infrastructure
-          </a>
-          <a
-            href="/#financing"
-            className="text-nav text-[#353535] hover:text-siscom"
-          >
-            Financing
-          </a>
-          <a href="/#wasp" className="text-nav text-[#353535] hover:text-siscom">
-            WASP billing
-          </a>
+        <nav className="hidden items-center justify-center gap-6 md:flex">
+          {LINKS.map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => {
+                if (goToHash(href)) e.preventDefault();
+              }}
+              className="text-[13px] font-medium text-white/85 transition-colors hover:text-white"
+            >
+              {label}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           {growth ? (
             <a
               href="/checkout"
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-steel bg-paper text-ink hover:bg-cloud"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/15"
               aria-label={`Open cart${count ? `, ${count} items` : ""}`}
             >
               <svg
@@ -49,7 +78,7 @@ export function Header() {
                 width="1em"
                 height="1em"
                 viewBox="0 0 24 24"
-                className="h-5 w-5"
+                className="h-[18px] w-[18px]"
                 aria-hidden
               >
                 <path d="M0 0h24v24H0z" fill="none" />
@@ -65,15 +94,70 @@ export function Header() {
               ) : null}
             </a>
           ) : null}
-          <Button
+
+          <a
             href="/check"
-            variant="primary"
-            className="!min-h-10 !px-5 !text-[13px]"
+            className="hidden h-9 items-center rounded-full px-4 text-[12px] font-semibold text-white transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(235,18,96,0.35)] sm:inline-flex [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)]"
           >
             Check qualification
-          </Button>
+          </a>
+
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? (
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path
+                  d="M4 4l8 8M12 4l-8 8"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <path
+                  d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
+
+      {open ? (
+        <div className="border-t border-white/10 bg-[#05070c] md:hidden">
+          <nav className="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-3 sm:px-6">
+            {LINKS.map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={(e) => {
+                  if (goToHash(href)) e.preventDefault();
+                  setOpen(false);
+                }}
+                className="rounded-xl px-3 py-3 text-[15px] font-medium text-white/90 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href="/check"
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex h-11 items-center justify-center rounded-full px-4 text-[14px] font-semibold text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)]"
+            >
+              Check qualification
+            </a>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }
