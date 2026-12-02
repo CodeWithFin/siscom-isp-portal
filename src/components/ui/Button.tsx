@@ -16,9 +16,9 @@ type Variant =
 /** Siscom.africa button system: 35px pills, pink radial primary, outline secondary */
 const variants: Record<Variant, string> = {
   primary:
-    "min-h-12 rounded-[35px] px-[22px] py-2 text-[14px] font-medium text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)] hover:brightness-105",
+    "min-h-12 rounded-[35px] px-[22px] py-2 text-[14px] font-medium text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)] hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(235,18,96,0.35)]",
   aqua:
-    "min-h-12 rounded-[35px] px-[22px] py-2 text-[14px] font-medium text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)] hover:brightness-105",
+    "min-h-12 rounded-[35px] px-[22px] py-2 text-[14px] font-medium text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)] hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(235,18,96,0.35)]",
   outline:
     "min-h-12 rounded-[35px] border border-[#EB1260] bg-transparent px-[22px] py-2 text-[14px] font-medium text-[#040825] hover:bg-[#F8E8F0]",
   ghost:
