@@ -168,17 +168,22 @@ const DEFAULT_STEPS: Step[] = [
   },
 ];
 
-export function HowItWorks({
-  steps,
-}: {
-  steps?: {
-    n: string;
-    t: string;
-    d: string;
-    icon?: "choose" | "configure" | "score" | "grow";
-  }[];
-}) {
-  const resolved: Step[] = (steps ?? DEFAULT_STEPS).map((step, i) => {
+type StepInput = {
+  n: string;
+  t: string;
+  d: string;
+  icon?: Step["overlay"];
+};
+
+export function HowItWorks({ steps }: { steps?: StepInput[] }) {
+  const incoming: StepInput[] = steps ?? DEFAULT_STEPS.map((s) => ({
+    n: s.n,
+    t: s.t,
+    d: s.d,
+    icon: s.overlay,
+  }));
+
+  const resolved: Step[] = incoming.map((step, i) => {
     const fallback = DEFAULT_STEPS[i] ?? DEFAULT_STEPS[0];
     return {
       ...fallback,
