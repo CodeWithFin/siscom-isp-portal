@@ -98,6 +98,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -106,6 +107,7 @@ body {
   font-family: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -294,6 +296,15 @@ body {
   }
   to {
     transform: scale(1.1) translate3d(0, -1.5%, 0);
+  }
+}
+
+@keyframes catalogue-dash-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
   }
 }
 
