@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { AnnouncementStrip } from "@/components/AnnouncementStrip";
 import { ApplyForm } from "@/components/ApplyForm";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { Header, HeaderSpacer } from "@/components/Header";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 import { getAssessmentById, toPublicAssessment } from "@/lib/assessments";
 import { getAssessmentCookie, hashToken, safeEqual } from "@/lib/session";
@@ -40,9 +40,10 @@ export default async function ApplyPage({
 
   return (
     <GrowthShell>
-      <AnnouncementStrip />
       <Header />
-      <main className="flex-1 bg-[linear-gradient(180deg,#F7F5F8_0%,#FFFFFF_42%)]">
+      <HeaderSpacer />
+      <AnnouncementStrip />
+      <main className="min-w-0 flex-1 overflow-x-clip bg-[linear-gradient(180deg,#F7F5F8_0%,#FFFFFF_42%)]">
         <ApplyForm assessment={assessment} initialAmount={initialAmount} />
       </main>
       <Footer />

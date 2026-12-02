@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { AnnouncementStrip } from "@/components/AnnouncementStrip";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { Header, HeaderSpacer } from "@/components/Header";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 import { ResultClient } from "@/components/ResultClient";
 import { getAssessmentById, toPublicAssessment } from "@/lib/assessments";
@@ -29,9 +29,10 @@ export default async function ResultPage({
 
   return (
     <GrowthShell>
-      <AnnouncementStrip />
       <Header />
-      <main className="flex-1 bg-[linear-gradient(180deg,#F7F5F8_0%,#FFFFFF_42%)]">
+      <HeaderSpacer />
+      <AnnouncementStrip />
+      <main className="min-w-0 flex-1 overflow-x-clip bg-[linear-gradient(180deg,#F7F5F8_0%,#FFFFFF_42%)]">
         <ResultClient assessment={assessment} />
       </main>
       <Footer />

@@ -45,7 +45,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05070c]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070c]">
       <div className="mx-auto grid h-14 max-w-[1200px] grid-cols-[1fr_auto] items-center gap-3 px-4 sm:h-16 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:h-[72px]">
         <div className="min-w-0 justify-self-start">
           <SiscomLogo priority className="!h-7 sm:!h-9" />
@@ -133,7 +133,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="border-t border-white/10 bg-[#05070c] md:hidden">
+        <div className="max-h-[calc(100svh-3.5rem)] overflow-y-auto border-t border-white/10 bg-[#05070c] sm:max-h-[calc(100svh-4rem)] md:hidden lg:max-h-[calc(100svh-4.5rem)]">
           <nav className="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-3 sm:px-6">
             {LINKS.map(([href, label]) => (
               <a
@@ -160,4 +160,9 @@ export function Header() {
       ) : null}
     </header>
   );
+}
+
+/** Matches fixed header heights: h-14 / sm:h-16 / lg:h-[72px] */
+export function HeaderSpacer() {
+  return <div className="h-14 shrink-0 sm:h-16 lg:h-[72px]" aria-hidden />;
 }
