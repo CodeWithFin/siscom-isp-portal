@@ -22,11 +22,11 @@ export function SiscomLogo({
   const image = (
     <Image
       src={src}
-      alt="SISCOM"
-      width={567}
-      height={120}
+      alt="Siscom"
+      width={1024}
+      height={386}
       priority={priority}
-      className={`h-8 w-auto object-contain sm:h-9 ${className}`}
+      className={`h-8 w-auto object-contain object-left sm:h-9 ${className}`}
     />
   );
 
