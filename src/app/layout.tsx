@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Barlow,
   Chivo_Mono,
   Inter,
   Inter_Tight,
@@ -25,6 +26,13 @@ const display = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700"],
+});
+
+/** Closest open alternative to Starlink's NeoDIN (DIN-family neo-grotesque). */
+const hero = Barlow({
+  subsets: ["latin"],
+  variable: "--font-hero",
+  weight: ["400", "500", "600", "700"],
 });
 
 const chivo = Chivo_Mono({
@@ -60,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${inter.variable} ${display.variable} ${chivo.variable} ${mono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${inter.variable} ${display.variable} ${hero.variable} ${chivo.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <Providers>{children}</Providers>
