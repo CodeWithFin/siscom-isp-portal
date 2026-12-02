@@ -1,124 +1,151 @@
 import { AnnouncementStrip } from "@/components/AnnouncementStrip";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { HeroDiagram } from "@/components/HeroDiagram";
-import { UploadCard } from "@/components/UploadCard";
-import { Button } from "@/components/ui/Button";
+import { Hero } from "@/components/Hero";
+import { CashflowLoop } from "@/components/CashflowLoop";
+import { HowItWorks } from "@/components/HowItWorks";
+import { CatalogueCarousel } from "@/components/growth/CatalogueCarousel";
+import { FinanceCards } from "@/components/growth/FinanceCards";
+import { GrowthShell } from "@/components/growth/GrowthShell";
+
+const STEPS = [
+  {
+    n: "1",
+    t: "Choose",
+    d: "Add infrastructure to your plan, or go straight to working-capital scoring.",
+    icon: "choose" as const,
+  },
+  {
+    n: "2",
+    t: "Configure",
+    d: "Tell us quantities, sites and capacity. Pay upfront or lease over 12–36 months.",
+    icon: "configure" as const,
+  },
+  {
+    n: "3",
+    t: "Get scored",
+    d: "Share billing and M-Pesa data with Mkash, our licensed credit partner, for a limit.",
+    icon: "score" as const,
+  },
+  {
+    n: "4",
+    t: "Grow",
+    d: "A Siscom associate completes onboarding. You build, bill on WASP, and repay automatically.",
+    icon: "grow" as const,
+  },
+];
+
+const WASP = [
+  {
+    title: "Subscribers and plans",
+    body: "PPPoE, hotspot, vouchers and speed tiers in one place.",
+  },
+  {
+    title: "Cashia collections",
+    body: "Gateway and wallet payments, auto-reconciled as they land.",
+  },
+  {
+    title: "Reminders and suspensions",
+    body: "Fewer missed payments and less churn across your base.",
+  },
+  {
+    title: "Credit profile",
+    body: "Your billing data builds a stronger financing limit over time.",
+  },
+];
 
 export default function HomePage() {
   return (
-    <>
-      <AnnouncementStrip />
+    <GrowthShell>
       <Header />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
-          <div className="animate-rise">
-            <p className="tech-label text-slate">SISCOM · ISP LENDING</p>
-            <h1 className="display-hero mt-4 max-w-[14ch]">
-              Unlock Working Capital for Your ISP in Minutes.
-            </h1>
-            <p className="mt-6 max-w-xl text-[14px] leading-[1.5] font-medium text-slate">
-              Upload your 6-month M-Pesa statement to instantly check your loan
-              qualification—up to{" "}
-              <span className="text-charcoal">3x your monthly net cash flow</span>
-              . No account required.
+        <Hero />
+
+        <AnnouncementStrip />
+
+        <CashflowLoop />
+
+        <HowItWorks steps={STEPS} />
+
+        {/* Infrastructure catalogue — Superpower-style carousel */}
+        <section
+          id="infrastructure"
+          className="scroll-mt-20 border-b border-steel bg-[#f7f7f5] lg:scroll-mt-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
+            <h2 className="display-section max-w-[18ch]">
+              Everything your network runs on.
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-[1.45] text-[#18181b]/65 sm:text-[16px]">
+              Colocation, fibre, poles, nodes, IP space, upstream capacity and
+              CPE—financed by SISCOM Capital. Configure items, add them to your
+              cart, then apply.
+            </p>
+          </div>
+          <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:pb-20">
+            <CatalogueCarousel />
+          </div>
+        </section>
+
+        {/* Financing pillars — Anthropic-style announcement cards */}
+        <section
+          id="financing"
+          className="scroll-mt-20 border-b border-steel bg-paper lg:scroll-mt-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+            <p className="tech-label text-slate">FINANCING</p>
+            <h2 className="display-section mt-3 max-w-[16ch]">
+              Three ways to fund your growth.
+            </h2>
+            <p className="mt-5 max-w-2xl text-[14px] leading-[1.5] font-medium text-slate">
+              Loans provided with Mkash, a CBK-licensed digital credit provider.
+              Limits are indicative and subject to approval.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-              {[
-                "Zero registration",
-                "Automated cash-flow scoring",
-                "Up to 3× offer",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <span className="flex h-3 w-3 items-center justify-center rounded-[3px] bg-ink" />
-                  <span className="text-[14px] font-medium text-ink">{item}</span>
+            <FinanceCards />
+          </div>
+        </section>
+
+        {/* WASP */}
+        <section
+          id="wasp"
+          className="scroll-mt-20 border-b border-steel bg-navy-mid text-paper lg:scroll-mt-24"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+            <p className="tech-label text-white/50">WASP · BUILT BY SISCOM</p>
+            <h2 className="display-section display-section-on-dark mt-3 max-w-[16ch]">
+              Billing built for small ISPs.
+            </h2>
+            <p className="mt-5 max-w-2xl text-[14px] leading-[1.5] font-medium text-white/70">
+              Subscribers, plans, hotspot and PPPoE, invoices and reminders—
+              integrated with Cashia so every payment is recorded the moment it
+              lands. WASP is required for financing, because your billing data
+              is what earns you a bigger limit.
+            </p>
+            <p className="mt-4 text-[14px] font-semibold text-siscom-pay">
+              KES 10 per active subscriber per month
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+              {WASP.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-5"
+                >
+                  <h3 className="text-[15px] font-semibold text-paper">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-[1.45] text-white/65">
+                    {item.body}
+                  </p>
                 </div>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-col gap-3 sm:max-w-xs">
-              <Button href="#check" variant="aqua" arrow className="w-full">
-                Check My Qualification
-              </Button>
-              <Button href="#how-it-works" variant="ghost" className="w-full">
-                How It Works
-              </Button>
-            </div>
-          </div>
-
-          <div className="animate-rise" style={{ animationDelay: "120ms" }}>
-            <HeroDiagram />
           </div>
         </section>
 
-        {/* Dark social / trust strip */}
-        <section className="hatched-band">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-10 sm:px-6">
-            <p className="max-w-md text-[18px] font-medium text-white/70">
-              Built for Kenyan ISPs who need working capital without the paperwork
-              maze.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {["M-Pesa Personal", "Till", "Paybill"].map((label) => (
-                <span
-                  key={label}
-                  className="rounded-xl bg-white/10 px-4 py-2 text-[13px] font-medium text-paper shadow-[inset_0_0_0_2px_rgba(255,255,255,0.13)]"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Upload + how it works */}
-        <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div id="how-it-works">
-            <h2 className="display-section">From statement to offer in three steps.</h2>
-            <p className="mt-5 max-w-lg text-[14px] leading-[1.5] font-medium text-slate">
-              We parse your official Safaricom statement in memory, verify balance
-              continuity, and compute a pre-qualified limit based on average monthly
-              net cash flow.
-            </p>
-
-            <ol className="mt-8 space-y-5">
-              {[
-                {
-                  n: "01",
-                  t: "Upload",
-                  d: "Drop a 6-month M-Pesa, Till, or Paybill PDF and enter the statement password.",
-                },
-                {
-                  n: "02",
-                  t: "Score",
-                  d: "We unlock, validate continuity, and tier your multiplier up to 3.0×.",
-                },
-                {
-                  n: "03",
-                  t: "Apply",
-                  d: "Qualified ISPs submit business details — Siscom customer care finalizes disbursement.",
-                },
-              ].map((step) => (
-                <li key={step.n} className="flex gap-4">
-                  <span className="tech-label mt-1 text-slate">{step.n}</span>
-                  <div>
-                    <p className="text-[16px] font-semibold text-ink">{step.t}</p>
-                    <p className="mt-1 text-[14px] leading-[1.45] text-slate">
-                      {step.d}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <UploadCard />
-        </section>
-
-        {/* Trust footer badges */}
+        {/* Trust */}
         <section id="trust" className="border-t border-steel bg-cloud">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <h2 className="display-section max-w-3xl">
@@ -143,8 +170,10 @@ export default function HomePage() {
                   key={card.title}
                   className="rounded-2xl border border-steel bg-paper p-5 shadow-[var(--shadow-technical-card)]"
                 >
-                  <span className="mb-3 inline-flex h-3 w-3 rounded-[3px] bg-aqua-relay" />
-                  <h3 className="text-[16px] font-semibold text-ink">{card.title}</h3>
+                  <span className="mb-3 inline-flex h-3 w-3 rounded-full bg-siscom" />
+                  <h3 className="text-[16px] font-semibold text-ink">
+                    {card.title}
+                  </h3>
                   <p className="mt-2 text-[14px] leading-[1.45] text-slate">
                     {card.body}
                   </p>
@@ -156,6 +185,6 @@ export default function HomePage() {
       </main>
 
       <Footer />
-    </>
+    </GrowthShell>
   );
 }

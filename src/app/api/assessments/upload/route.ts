@@ -28,7 +28,9 @@ export async function POST(request: Request) {
       request.headers.get("x-real-ip") ||
       "unknown";
 
-    const limited = rateLimit(`upload:${ip}`, 5, 60 * 60 * 1000);
+    const uploadLimit =
+      process.env.NODE_ENV === "production" ? 5 : 50;
+    const limited = rateLimit(`upload:${ip}`, uploadLimit, 60 * 60 * 1000);
     if (!limited.allowed) {
       return NextResponse.json(
         { error: "Too many uploads. Please try again later." },
@@ -80,24 +82,20 @@ export async function POST(request: Request) {
         );
       }
 
-      if (!password.trim()) {
-        return NextResponse.json(
-          { error: "M-Pesa statement password is required." },
-          { status: 400 },
-        );
-      }
-
       const buffer = Buffer.from(await file.arrayBuffer());
       statementSha = hashBuffer(buffer);
 
       let text: string;
       try {
-        text = await extractPdfText(buffer, password.trim());
+        text = await extractPdfText(buffer, password.trim() || undefined);
       } catch (err) {
         const message = err instanceof Error ? err.message : "PDF unlock failed";
         if (/password/i.test(message)) {
           return NextResponse.json(
-            { error: "Incorrect PDF password. Please try again." },
+            {
+              error:
+                "This PDF is password-protected. Upload an unlocked statement PDF.",
+            },
             { status: 400 },
           );
         }
@@ -110,10 +108,15 @@ export async function POST(request: Request) {
       transactions = parseMpesaStatementText(text);
 
       if (transactions.length < 10) {
+        console.warn(
+          `[upload] parsed ${transactions.length} txs from ${text.length} chars / ${file.name}`,
+        );
         return NextResponse.json(
           {
             error:
-              "Could not parse enough M-Pesa transactions. Ensure you uploaded an official 6-month statement.",
+              transactions.length === 0
+                ? "Could not read transactions from this PDF. Use an official Safaricom M-Pesa / Till / Paybill statement."
+                : `Only ${transactions.length} transactions were found. Upload a full official 6-month statement PDF.`,
           },
           { status: 422 },
         );

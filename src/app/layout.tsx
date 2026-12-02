@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
-import { Chivo_Mono, Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import {
+  Barlow,
+  Chivo_Mono,
+  Inter,
+  Inter_Tight,
+  JetBrains_Mono,
+  Poppins,
+} from "next/font/google";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,7 +25,14 @@ const inter = Inter({
 const display = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
+});
+
+/** Closest open alternative to Starlink's NeoDIN (DIN-family neo-grotesque). */
+const hero = Barlow({
+  subsets: ["latin"],
+  variable: "--font-hero",
+  weight: ["400", "500", "600", "700"],
 });
 
 const chivo = Chivo_Mono({
@@ -27,9 +48,16 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Siscom ISP Credit Scoring & Loan Eligibility",
+  title: "Siscom ISP Growth — Infrastructure, WASP Billing & Working Capital",
   description:
-    "Upload your 6-month M-Pesa statement to instantly check ISP loan qualification—up to 3x your monthly net cash flow. No account required.",
+    "Grow your ISP network. Finance infrastructure, run billing on WASP, collect through Cashia, and unlock working capital from KES 100,000 to KES 10 million.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/brand/siscom-favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/brand/siscom-favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -40,9 +68,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${display.variable} ${chivo.variable} ${mono.variable} h-full antialiased`}
+      className={`${poppins.variable} ${inter.variable} ${display.variable} ${hero.variable} ${chivo.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink">{children}</body>
+      <body className="flex min-h-full flex-col bg-paper text-ink">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
