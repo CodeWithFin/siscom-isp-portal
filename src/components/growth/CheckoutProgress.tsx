@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 const STEPS = ["Cart", "Your ISP", "Financing", "Review", "Terms"] as const;
+const STEPS_SHORT = ["Cart", "ISP", "Finance", "Review", "Terms"] as const;
 
 export function CheckoutProgress({
   step,
@@ -47,7 +48,7 @@ export function CheckoutProgress({
                 />
               </div>
               <p
-                className={`mt-2 truncate text-[11px] font-medium transition-colors duration-300 ${
+                className={`mt-2 truncate text-[10px] font-medium transition-colors duration-300 sm:text-[11px] ${
                   done
                     ? "text-siscom"
                     : active
@@ -55,9 +56,10 @@ export function CheckoutProgress({
                       : "text-slate/45"
                 }`}
               >
-                <span className="tabular-nums">{i + 1}.</span>{" "}
-                <span className="hidden sm:inline">{s}</span>
-                <span className="sm:hidden">{active ? s : `${i + 1}`}</span>
+                <span className="hidden sm:inline">
+                  <span className="tabular-nums">{i + 1}.</span> {s}
+                </span>
+                <span className="sm:hidden">{STEPS_SHORT[i]}</span>
               </p>
             </div>
           );

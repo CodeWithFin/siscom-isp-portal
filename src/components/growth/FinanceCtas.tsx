@@ -48,13 +48,18 @@ export function FinanceCta({
   );
 }
 
-export function HeroGrowthCtas() {
+export function HeroGrowthCtas({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
+
   return (
     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
       <Button href="#infrastructure" variant="primary">
         Shop infrastructure
       </Button>
-      <Button href="/check" variant="outline">
+      <Button
+        href="/check"
+        variant={dark ? "outlineLight" : "outline"}
+      >
         Check what you qualify for
       </Button>
     </div>

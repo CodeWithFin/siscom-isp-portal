@@ -5,6 +5,8 @@ const WSTEPS = [
   "Apply",
 ] as const;
 
+const WSTEPS_SHORT = ["Business", "Statements", "Result", "Apply"] as const;
+
 export function WcProgress({ step }: { step: number }) {
   const current = Math.max(0, Math.min(WSTEPS.length - 1, step));
 
@@ -42,7 +44,7 @@ export function WcProgress({ step }: { step: number }) {
                 />
               </div>
               <p
-                className={`mt-2 truncate text-[11px] font-medium transition-colors duration-300 ${
+                className={`mt-2 truncate text-[10px] font-medium transition-colors duration-300 sm:text-[11px] ${
                   done
                     ? "text-siscom"
                     : active
@@ -50,9 +52,10 @@ export function WcProgress({ step }: { step: number }) {
                       : "text-slate/45"
                 }`}
               >
-                <span className="tabular-nums">{i + 1}.</span>{" "}
-                <span className="hidden sm:inline">{s}</span>
-                <span className="sm:hidden">{active ? s : `${i + 1}`}</span>
+                <span className="hidden sm:inline">
+                  <span className="tabular-nums">{i + 1}.</span> {s}
+                </span>
+                <span className="sm:hidden">{WSTEPS_SHORT[i]}</span>
               </p>
             </div>
           );

@@ -86,7 +86,7 @@ export function CheckBusinessForm() {
           Credit check · loans provided by Mkash, a CBK-licensed digital credit
           provider
         </p>
-        <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
+        <h1 className="mt-2 text-[24px] font-semibold tracking-tight text-ink sm:text-[32px]">
           Check what you qualify for
         </h1>
         <p className="mt-2 text-[14px] text-slate">
@@ -163,11 +163,17 @@ export function CheckBusinessForm() {
           <p className="mt-4 text-[13px] font-medium text-[#EB1260]">{error}</p>
         ) : null}
 
-        <div className="mt-8 flex items-center justify-between gap-3">
-          <Button href="/" variant="outline">
+        <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Button href="/" variant="outline" className="w-full sm:w-auto">
             Cancel
           </Button>
-          <Button type="button" variant="primary" arrow onClick={onContinue}>
+          <Button
+            type="button"
+            variant="primary"
+            arrow
+            onClick={onContinue}
+            className="w-full sm:w-auto"
+          >
             Continue
           </Button>
         </div>
