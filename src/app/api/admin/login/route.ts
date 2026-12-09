@@ -27,11 +27,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 
+    const isHttps =
+      request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ===
+        "https" || request.url.startsWith("https://");
+
     const token = await createAdminSession();
     const response = NextResponse.json({ ok: true });
     response.cookies.set(ADMIN_COOKIE, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 12,
@@ -43,11 +47,14 @@ export async function POST(request: Request) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const isHttps =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ===
+      "https" || request.url.startsWith("https://");
   const response = NextResponse.json({ ok: true });
   response.cookies.set(ADMIN_COOKIE, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     sameSite: "lax",
     path: "/",
     maxAge: 0,

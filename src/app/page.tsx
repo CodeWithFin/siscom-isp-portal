@@ -4,7 +4,7 @@ import { Header, HeaderSpacer } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { CashflowLoop } from "@/components/CashflowLoop";
 import { HowItWorks } from "@/components/HowItWorks";
-import { CatalogueCarousel } from "@/components/growth/CatalogueCarousel";
+import { CatalogueMarketplace } from "@/components/growth/CatalogueMarketplace";
 import { FinanceCards } from "@/components/growth/FinanceCards";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 
@@ -69,23 +69,25 @@ export default function HomePage() {
 
         <HowItWorks steps={STEPS} />
 
-        {/* Infrastructure catalogue — Superpower-style carousel */}
+        {/* Infrastructure marketplace */}
         <section
           id="infrastructure"
           className="scroll-mt-20 border-b border-steel bg-[#f7f7f5] lg:scroll-mt-24"
         >
-          <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
-            <h2 className="display-section max-w-[18ch]">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+            <p className="tech-label text-slate">INFRASTRUCTURE MARKETPLACE</p>
+            <h2 className="display-section mt-3 max-w-[18ch]">
               Everything your network runs on.
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-[1.45] text-[#18181b]/65 sm:text-[16px]">
-              Colocation, fibre, poles, nodes, IP space, upstream capacity and
-              CPE—financed by SISCOM Capital. Configure items, add them to your
-              cart, then apply.
+              Browse colocation, fibre, poles, nodes, IP space, upstream
+              capacity and CPE—financed by SISCOM Capital. Configure what you
+              need, add it to your plan, and apply in one checkout.
             </p>
-          </div>
-          <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:pb-20">
-            <CatalogueCarousel />
+
+            <div className="mt-8 sm:mt-10">
+              <CatalogueMarketplace />
+            </div>
           </div>
         </section>
 
