@@ -19,7 +19,7 @@ const ITEMS: FinanceItem[] = [
     eyebrow: "Access infrastructure",
     title: "Finance your last mile",
     meta: "Lease 12–36 months",
-    body: "Fibre drops, CPEs, 5G radios, nodes and poles. The equipment secures the lease, so no land title is needed.",
+    body: "Fibre drops, CPEs, 5G radios, nodes and poles. The equipment itself is the collateral that secures the lease.",
     rows: [
       { label: "Financed by", value: "SISCOM Capital", hint: "link" },
       { label: "Collateral", value: "Equipment", hint: "doc" },
