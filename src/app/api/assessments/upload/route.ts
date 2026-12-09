@@ -90,6 +90,7 @@ export async function POST(request: Request) {
         text = await extractPdfText(buffer, password.trim() || undefined);
       } catch (err) {
         const message = err instanceof Error ? err.message : "PDF unlock failed";
+        console.error("[upload] PDF extract failed:", err);
         if (/password/i.test(message)) {
           return NextResponse.json(
             {
@@ -136,9 +137,13 @@ export async function POST(request: Request) {
       assessment: toPublicAssessment(row),
     });
 
+    const isHttps =
+      request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ===
+        "https" || request.url.startsWith("https://");
+
     response.cookies.set(ASSESSMENT_COOKIE, sessionToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24,

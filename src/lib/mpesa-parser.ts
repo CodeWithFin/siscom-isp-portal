@@ -488,7 +488,13 @@ export async function extractPdfText(
   buffer: Buffer,
   password?: string,
 ): Promise<string> {
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const [pdfjs, worker] = await Promise.all([
+    import("pdfjs-dist/legacy/build/pdf.mjs"),
+    import("pdfjs-dist/legacy/build/pdf.worker.mjs"),
+  ]);
+
+  // Register the in-process worker so Node / Next.js standalone never fails resolving pdf.worker.mjs
+  (globalThis as { pdfjsWorker?: unknown }).pdfjsWorker = worker;
 
   const loadingTask = pdfjs.getDocument({
     data: new Uint8Array(buffer),
