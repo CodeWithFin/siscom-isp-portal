@@ -2,7 +2,6 @@ import { AnnouncementStrip } from "@/components/AnnouncementStrip";
 import { Footer } from "@/components/Footer";
 import { Header, HeaderSpacer } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { CashflowLoop } from "@/components/CashflowLoop";
 import { HowItWorks } from "@/components/HowItWorks";
 import { CatalogueMarketplace } from "@/components/growth/CatalogueMarketplace";
 import { FinanceCards } from "@/components/growth/FinanceCards";
@@ -64,8 +63,6 @@ export default function HomePage() {
         <Hero />
 
         <AnnouncementStrip />
-
-        <CashflowLoop />
 
         <HowItWorks steps={STEPS} />
 
