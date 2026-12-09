@@ -480,6 +480,113 @@ export function reconcileAmountsFromBalances(
   return out;
 }
 
+function ensurePdfDomGlobals() {
+  const g = globalThis as Record<string, unknown>;
+  if (typeof g.DOMMatrix === "undefined") {
+    class SimpleDOMMatrix {
+      a = 1;
+      b = 0;
+      c = 0;
+      d = 1;
+      e = 0;
+      f = 0;
+
+      constructor(init?: number[] | string) {
+        if (Array.isArray(init) && init.length >= 6) {
+          [this.a, this.b, this.c, this.d, this.e, this.f] = init;
+        }
+      }
+
+      get m11() { return this.a; }
+      get m12() { return this.b; }
+      get m21() { return this.c; }
+      get m22() { return this.d; }
+      get m41() { return this.e; }
+      get m42() { return this.f; }
+      get is2D() { return true; }
+      get isIdentity() {
+        return (
+          this.a === 1 &&
+          this.b === 0 &&
+          this.c === 0 &&
+          this.d === 1 &&
+          this.e === 0 &&
+          this.f === 0
+        );
+      }
+
+      multiply(other: SimpleDOMMatrix) {
+        return new SimpleDOMMatrix([
+          this.a * other.a + this.c * other.b,
+          this.b * other.a + this.d * other.b,
+          this.a * other.c + this.c * other.d,
+          this.b * other.c + this.d * other.d,
+          this.a * other.e + this.c * other.f + this.e,
+          this.b * other.e + this.d * other.f + this.f,
+        ]);
+      }
+
+      scale(sx = 1, sy = sx) {
+        return this.multiply(new SimpleDOMMatrix([sx, 0, 0, sy, 0, 0]));
+      }
+
+      translate(tx = 0, ty = 0) {
+        return this.multiply(new SimpleDOMMatrix([1, 0, 0, 1, tx, ty]));
+      }
+
+      invertSelf() {
+        const det = this.a * this.d - this.b * this.c;
+        if (!det) return this;
+        const { a, b, c, d, e, f } = this;
+        this.a = d / det;
+        this.b = -b / det;
+        this.c = -c / det;
+        this.d = a / det;
+        this.e = (c * f - d * e) / det;
+        this.f = (b * e - a * f) / det;
+        return this;
+      }
+
+      transformPoint(pt?: { x?: number; y?: number }) {
+        const x = pt?.x ?? 0;
+        const y = pt?.y ?? 0;
+        return {
+          x: this.a * x + this.c * y + this.e,
+          y: this.b * x + this.d * y + this.f,
+          z: 0,
+          w: 1,
+        };
+      }
+    }
+    g.DOMMatrix = SimpleDOMMatrix;
+  }
+  if (typeof g.Path2D === "undefined") {
+    g.Path2D = class Path2D {};
+  }
+  if (typeof g.ImageData === "undefined") {
+    g.ImageData = class ImageData {
+      width: number;
+      height: number;
+      data: Uint8ClampedArray;
+      constructor(
+        dataOrWidth: Uint8ClampedArray | number,
+        width: number,
+        height?: number,
+      ) {
+        if (typeof dataOrWidth === "number") {
+          this.width = dataOrWidth;
+          this.height = width;
+          this.data = new Uint8ClampedArray(this.width * this.height * 4);
+        } else {
+          this.data = dataOrWidth;
+          this.width = width;
+          this.height = height ?? dataOrWidth.length / (4 * width);
+        }
+      }
+    };
+  }
+}
+
 /**
  * Extract PDF text while preserving visual row structure via Y clustering.
  * Critical for M-Pesa tables — joining with spaces alone destroys rows.
@@ -488,6 +595,8 @@ export async function extractPdfText(
   buffer: Buffer,
   password?: string,
 ): Promise<string> {
+  ensurePdfDomGlobals();
+
   const [pdfjs, worker] = await Promise.all([
     import("pdfjs-dist/legacy/build/pdf.mjs"),
     import("pdfjs-dist/legacy/build/pdf.worker.mjs"),
