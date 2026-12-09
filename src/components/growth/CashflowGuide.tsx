@@ -27,8 +27,8 @@ const LOOP_STEPS = [
 
 const FAQS = [
   {
-    q: "Why don’t I need a land title?",
-    a: "Your collateral is recurring subscriber collections on WASP and Cashia—not property. Facilities are sized to cash flow you already generate.",
+    q: "What is the collateral?",
+    a: "Your collateral is recurring subscriber collections on WASP and Cashia. Facilities are sized to the cash flow you already generate.",
   },
   {
     q: "How does repayment work?",
@@ -47,11 +47,11 @@ export function CashflowGuide() {
     <section className="mt-6 rounded-3xl border border-steel bg-paper p-5 sm:p-7">
       <p className="tech-label text-slate">HOW REPAYMENT WORKS</p>
       <h2 className="mt-2 font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-tight text-ink sm:text-[22px]">
-        No land title needed.
+        Your collateral is your subscriber cashflow.
       </h2>
       <p className="mt-1.5 max-w-2xl text-[13.5px] leading-[1.5] text-slate">
-        Your subscriber collections are your collateral. Bill on WASP, collect
-        through Cashia, and repay at source as money lands.
+        Bill on WASP, collect through Cashia, and repay at source as money
+        lands. Your collections secure the facility.
       </p>
 
       <ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
