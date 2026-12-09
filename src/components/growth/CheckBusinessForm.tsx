@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { GROWTH_COUNTIES } from "@/lib/growth-catalog";
 import { blankWcBiz, loadWcBiz, saveWcBiz, type WcBiz } from "@/lib/wc-biz";
 import { Button } from "@/components/ui/Button";
+import { CashflowGuide } from "./CashflowGuide";
 import { WcProgress } from "./WcProgress";
 
 const fieldClass =
@@ -178,6 +179,8 @@ export function CheckBusinessForm() {
           </Button>
         </div>
       </div>
+
+      <CashflowGuide />
     </div>
   );
 }
