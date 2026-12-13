@@ -13,6 +13,9 @@ type Stats = {
   converted: number;
   requestedSum: number;
   qualifiedSum: number;
+  growthTotal: number;
+  growthNew: number;
+  growthToday: number;
 };
 
 export function DashboardStats({ stats }: { stats: Stats }) {
@@ -23,19 +26,19 @@ export function DashboardStats({ stats }: { stats: Stats }) {
 
   const cards = [
     {
+      label: "Growth requests",
+      value: String(stats.growthTotal),
+      hint: `${stats.growthNew} pending · ${stats.growthToday} today`,
+    },
+    {
       label: "Statement checks",
       value: String(stats.assessmentsTotal),
       hint: `${stats.assessmentsQualified} qualified · ${stats.assessmentsManual} review`,
     },
     {
-      label: "Loan applications",
+      label: "WC loan applications",
       value: String(stats.applicationsTotal),
       hint: `${stats.applicationsNew} new · ${stats.applicationsContacted} contacted`,
-    },
-    {
-      label: "Conversion rate",
-      value: `${conversion}%`,
-      hint: `${stats.converted} applied after scoring`,
     },
     {
       label: "Pipeline requested",
