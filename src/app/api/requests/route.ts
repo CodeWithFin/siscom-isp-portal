@@ -3,7 +3,7 @@ import { z } from "zod";
 import { query } from "@/lib/db";
 import { generateGrowthRef } from "@/lib/growth-catalog";
 import { normalizeKenyanPhone } from "@/lib/format";
-import { notifyGrowthApplication } from "@/lib/notifications";
+import { notifyGrowthApplication, sendRequestSms } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 
@@ -109,15 +109,23 @@ export async function POST(request: Request) {
 
     const row = insert.rows[0];
 
-    await notifyGrowthApplication({
-      referenceCode: row.reference_code,
-      ispName: data.isp.name,
-      contactName: data.isp.contact,
-      phoneNumber: phone,
-      itemCount: 0,
-      financingAmount: null,
-      county: data.isp.county,
-    });
+    await Promise.all([
+      notifyGrowthApplication({
+        referenceCode: row.reference_code,
+        ispName: data.isp.name,
+        contactName: data.isp.contact,
+        phoneNumber: phone,
+        itemCount: 0,
+        financingAmount: null,
+        county: data.isp.county,
+      }),
+      sendRequestSms({
+        contactName: data.isp.contact,
+        phoneNumber: phone,
+        referenceCode: row.reference_code,
+        statusLabel: data.detailLabel,
+      }),
+    ]);
 
     return NextResponse.json({
       referenceCode: row.reference_code,

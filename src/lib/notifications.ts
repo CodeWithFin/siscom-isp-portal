@@ -1,3 +1,47 @@
+export async function sendRequestSms(payload: {
+  contactName: string;
+  phoneNumber: string;
+  referenceCode: string;
+  statusLabel: string;
+}): Promise<void> {
+  const apiKey = process.env.TILIL_API_KEY;
+  const shortcode = process.env.TILIL_SHORTCODE;
+  const endpoint = process.env.SMS_ENDPOINT;
+
+  const message =
+    `Hi ${payload.contactName}, your SISCOM request (${payload.statusLabel}) ` +
+    `is received. Reference: ${payload.referenceCode}. ` +
+    `We will be in touch soon. - SISCOM Technology`;
+
+  if (!apiKey || !shortcode || !endpoint) {
+    console.info("[sendRequestSms] skipped (Tilil env vars not configured)");
+    console.info(message);
+    return;
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        api_key: apiKey,
+        mobile: payload.phoneNumber,
+        message,
+        shortcode,
+      }),
+    });
+
+    const text = await res.text();
+    if (!res.ok) {
+      console.error("[sendRequestSms] Tilil error:", text);
+    } else {
+      console.info("[sendRequestSms] sent:", payload.referenceCode, text);
+    }
+  } catch (err) {
+    console.error("[sendRequestSms] failed:", err);
+  }
+}
+
 export async function notifyCustomerCare(payload: {
   referenceCode: string;
   ispName: string;
