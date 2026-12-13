@@ -133,7 +133,7 @@ const DEFAULT_STEPS: Step[] = [
   {
     n: "1",
     t: "Choose",
-    d: "Add infrastructure to your plan, or go straight to working-capital scoring.",
+    d: "Add infrastructure to your cart, or bring us a new zone to partner on.",
     image: "/brand/how-choose-v2.jpg",
     imageAlt: "Utility pole with aerial fibre and power lines",
     objectPosition: "50% 35%",
@@ -142,7 +142,7 @@ const DEFAULT_STEPS: Step[] = [
   {
     n: "2",
     t: "Configure",
-    d: "Tell us quantities, sites and capacity. Pay upfront or lease over 12–36 months.",
+    d: "Tell us quantities, sites and capacity, and pick lease or lease to own over 12 to 36 months.",
     image: "/brand/how-configure-v2.jpg",
     imageAlt: "Network rack being configured with ethernet links",
     objectPosition: "50% 40%",
@@ -150,8 +150,8 @@ const DEFAULT_STEPS: Step[] = [
   },
   {
     n: "3",
-    t: "Get scored",
-    d: "Share billing and M-Pesa data with Mkash, our licensed credit partner, for a limit.",
+    t: "Request a call",
+    d: "A SISCOM associate calls you, confirms your sites and sends a written quote.",
     image: "/brand/how-score-v2.jpg",
     imageAlt: "Digital payment card and laptop for cash-flow scoring",
     objectPosition: "50% 45%",
@@ -159,8 +159,8 @@ const DEFAULT_STEPS: Step[] = [
   },
   {
     n: "4",
-    t: "Grow",
-    d: "A Siscom associate completes onboarding. You build, bill on WASP, and repay automatically.",
+    t: "Go live",
+    d: "We deploy, you bill on WASP, and you pay your lease monthly.",
     image: "/brand/how-grow-v2.jpg",
     imageAlt: "Telecommunications towers against a dusk sky",
     objectPosition: "50% 40%",
@@ -201,12 +201,12 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
-          <h2 className="display-section">
-            How it works
+          <p className="tech-label text-slate">How it works</p>
+          <h2 className="display-section mt-3">
+            From cart to live network in four steps.
           </h2>
-          <p className="mt-3 max-w-[40ch] text-[15px] leading-[1.5] text-slate sm:text-[16px]">
-            It starts with choosing what to finance, then scoring, onboarding,
-            and growing on WASP.
+          <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-slate sm:text-[16px]">
+            No land title needed. You lease what you use and pay monthly.
           </p>
         </div>
 

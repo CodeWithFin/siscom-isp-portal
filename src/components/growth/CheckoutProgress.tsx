@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-const STEPS = ["Cart", "Your ISP", "Financing", "Review", "Terms"] as const;
-const STEPS_SHORT = ["Cart", "ISP", "Finance", "Review", "Terms"] as const;
+const STEPS = ["Cart", "Your details", "Review", "Request a call"] as const;
+const STEPS_SHORT = ["Cart", "Details", "Review", "Call"] as const;
 
 export function CheckoutProgress({
   step,

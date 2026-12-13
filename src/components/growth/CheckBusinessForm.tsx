@@ -84,15 +84,16 @@ export function CheckBusinessForm() {
 
       <div className="mt-8 rounded-3xl border border-steel bg-paper p-5 shadow-[var(--shadow-graphite-card)] sm:p-8">
         <p className="tech-label text-slate">
-          Credit check · loans provided by Mkash, a CBK-licensed digital credit
-          provider
+          Capital · through our partner Mkash
         </p>
         <h1 className="mt-2 text-[24px] font-semibold tracking-tight text-ink sm:text-[32px]">
-          Check what you qualify for
+          Need working capital? Apply through Mkash.
         </h1>
         <p className="mt-2 text-[14px] text-slate">
-          Takes about 3 minutes. You&apos;ll need 6 months of M-Pesa statements
-          for your business Till, Paybill or line.
+          Mkash, a regulated digital credit provider, offers ISPs working
+          capital of KES 100,000 to KES 10,000,000, assessed on six months of
+          M-Pesa statements. SISCOM Technology does not lend — you apply and
+          Mkash processes your application.
         </p>
 
         <div
@@ -164,6 +165,15 @@ export function CheckBusinessForm() {
           <p className="mt-4 text-[13px] font-medium text-[#EB1260]">{error}</p>
         ) : null}
 
+        <p className="mt-6 rounded-2xl border border-steel bg-cloud p-4 text-[12px] leading-[1.5] text-slate">
+          <span className="font-semibold text-ink">Disclaimer. </span>
+          SISCOM Technology does not lend. All lending products, including
+          working capital, are applied for and processed through Mkash, a
+          regulated digital credit provider, and are subject to Mkash&apos;s
+          terms, verification and approval. By proceeding, you agree to
+          Mkash&apos;s terms and conditions.
+        </p>
+
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Button href="/" variant="outline" className="w-full sm:w-auto">
             Cancel
@@ -175,7 +185,7 @@ export function CheckBusinessForm() {
             onClick={onContinue}
             className="w-full sm:w-auto"
           >
-            Continue
+            Continue to Mkash
           </Button>
         </div>
       </div>

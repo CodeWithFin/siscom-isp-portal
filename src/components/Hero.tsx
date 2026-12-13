@@ -1,27 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import type { MouseEvent } from "react";
-
-const CARDS = [
-  {
-    title: "Infrastructure",
-    body: "Finance fibre, poles, nodes and capacity for your last mile.",
-    href: "#infrastructure",
-    image: "/brand/hero-infra-tower.jpg",
-    imageAlt: "Cell tower and utility pole against a sunset sky",
-    objectPosition: "55% 35%",
-  },
-  {
-    title: "Working capital",
-    body: "Score your M-Pesa cash flow and see what you qualify for.",
-    href: "/check",
-    image: "/brand/hero-capital-cash.jpg",
-    imageAlt: "Stack of Euro banknotes",
-    objectPosition: "50% 50%",
-  },
-] as const;
+import { HERO } from "@/lib/site-content";
+import { useRequestOptional } from "@/lib/request-context";
+import { Button } from "@/components/ui/Button";
 
 function scrollToHash(hash: string) {
   const id = hash.replace(/^#/, "");
@@ -31,162 +13,107 @@ function scrollToHash(hash: string) {
   window.history.replaceState(null, "", `#${id}`);
 }
 
-function SelectChevron() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-      <path
-        d="M4.5 2.5L8 6L4.5 9.5"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/**
- * Starlink's homepage uses a WebGL canvas backdrop: deep navy with soft
- * atmospheric mist (not a bright Earth-at-night photo). This approximates it.
- */
-function HeroBackdrop() {
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden>
-      <div className="absolute inset-0 bg-[#05070c]" />
-
-      {/* Soft navy mist — brighter center-left like Starlink's canvas */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `
-            radial-gradient(ellipse 75% 60% at 30% 46%, rgba(72, 96, 140, 0.55) 0%, rgba(52, 72, 110, 0.28) 42%, transparent 72%),
-            radial-gradient(ellipse 60% 50% at 62% 58%, rgba(40, 58, 92, 0.4) 0%, transparent 68%),
-            radial-gradient(ellipse 95% 55% at 48% 108%, rgba(32, 46, 74, 0.65) 0%, transparent 58%),
-            radial-gradient(ellipse 45% 35% at 78% 30%, rgba(55, 75, 115, 0.22) 0%, transparent 70%),
-            linear-gradient(180deg, #03050a 0%, #080d18 42%, #05080f 100%)
-          `,
-        }}
-      />
-
-      {/* Soft horizontal atmosphere band */}
-      <div
-        className="absolute inset-x-0 top-[16%] h-[58%] opacity-80 blur-3xl"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(80, 108, 158, 0.18) 26%, rgba(110, 138, 185, 0.22) 40%, rgba(70, 95, 140, 0.14) 58%, transparent 100%)",
-        }}
-      />
-
-      {/* Fine grain so it doesn't read as flat CSS */}
-      <div
-        className="absolute inset-0 opacity-[0.28] mix-blend-soft-light"
-        style={{
-          backgroundImage: "url(/brand/hero-noise.svg)",
-          backgroundSize: "160px 160px",
-        }}
-      />
-
-      {/* Soft vignette */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 35%, rgba(0,0,0,0.5) 100%)",
-        }}
-      />
-    </div>
-  );
-}
-
 export function Hero() {
+  const req = useRequestOptional();
+
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#05070c] font-[family-name:var(--font-hero)] text-white">
-      <HeroBackdrop />
+    <section className="relative overflow-hidden bg-[#05070c] text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_20%,#1a0f2e_0%,#05070c_55%)]"
+      />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-[1440px] flex-col justify-center px-4 py-8 sm:min-h-[calc(100svh-4rem)] sm:px-8 sm:py-10 lg:min-h-[calc(100svh-4.5rem)] lg:py-12">
-        <div className="grid min-w-0 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(480px,726px)] lg:gap-x-10 xl:gap-x-12">
-          <h1 className="max-w-[11ch] self-center text-[clamp(2.25rem,9vw,5.25rem)] font-bold leading-[1.05] tracking-[0.01em] text-white lg:row-start-1">
-            Grow your network.
+      <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-8 lg:pb-0 lg:pt-14">
+        <div className="max-w-xl self-center lg:pb-20">
+          <p className="tech-label text-white/55">{HERO.kick}</p>
+          <h1 className="mt-4 font-[family-name:var(--font-hero)] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-white sm:text-[52px] lg:text-[64px]">
+            {HERO.titleBefore}
+            {HERO.titleNeon}
+            {HERO.titleMid}
+            <span className="text-siscom">{HERO.titlePink}</span>
           </h1>
-
-          <div className="flex w-full flex-col gap-[15px] lg:row-start-1">
-            {CARDS.map((card) => {
-              const isHash = card.href.startsWith("#");
-              const className =
-                "group relative block h-[210px] overflow-hidden rounded-[4px] sm:h-[260px] lg:h-[278px]";
-              const onHashClick = (e: MouseEvent<HTMLAnchorElement>) => {
-                e.preventDefault();
-                scrollToHash(card.href);
-              };
-              const content = (
-                <>
-                  <Image
-                    src={card.image}
-                    alt={card.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 726px"
-                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
-                    style={{ objectPosition: card.objectPosition }}
-                  />
-
-                  {/* Stronger scrim so white type stays readable on bright photos */}
-                  <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background: [
-                        "linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0.28) 38%, rgba(0,0,0,0.08) 58%, transparent 72%)",
-                        "linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.2) 42%, transparent 70%)",
-                      ].join(", "),
-                    }}
-                  />
-
-                  <p className="absolute top-4 left-4 z-10 max-w-[calc(100%-7rem)] text-[22px] font-bold leading-[1.2] text-white [text-shadow:0_1px_18px_rgba(0,0,0,0.35)] sm:top-[30px] sm:left-[30px] sm:max-w-[calc(100%-8.5rem)] sm:text-[34px] lg:text-[40px] lg:leading-[48px]">
-                    {card.title}
-                  </p>
-
-                  <span className="absolute top-4 right-4 z-10 inline-flex h-8 items-center gap-[5px] rounded-[4px] bg-white pr-3 pl-3.5 text-[13px] font-bold text-black transition group-hover:bg-white/92 sm:top-9 sm:right-[30px] sm:h-9 sm:pr-[15px] sm:pl-5 sm:text-[17px]">
-                    Select
-                    <SelectChevron />
-                  </span>
-
-                  <p className="absolute top-[3.75rem] right-4 left-4 z-10 text-[14px] leading-[20px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.4)] sm:top-[88px] sm:right-[30px] sm:left-[30px] sm:text-[17px] sm:leading-[22px]">
-                    {card.body}
-                  </p>
-                </>
-              );
-
-              if (isHash) {
-                return (
-                  <a
-                    key={card.title}
-                    href={card.href}
-                    onClick={onHashClick}
-                    className={className}
-                  >
-                    {content}
-                  </a>
-                );
-              }
-
-              return (
-                <Link key={card.title} href={card.href} className={className}>
-                  {content}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 lg:col-start-2">
-            <p className="text-[14px] text-white/70 sm:text-[15px]">
-              Not sure what plan is right for you?
-            </p>
-            <Link
-              href="/check"
-              className="inline-flex h-11 w-full items-center justify-center rounded-[35px] px-5 text-[14px] font-medium text-white transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(235,18,96,0.35)] sm:h-11 sm:w-auto sm:min-w-[168px] sm:text-[15px] [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)]"
+          <p className="mt-5 max-w-[42ch] text-[15px] leading-[1.55] text-white/72 sm:text-[17px]">
+            {HERO.lede}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button
+              type="button"
+              variant="primary"
+              onClick={() => scrollToHash("#infrastructure")}
             >
-              Help me choose →
-            </Link>
+              {HERO.ctaPrimary}
+            </Button>
+            <Button
+              type="button"
+              variant="outlineLight"
+              onClick={() => req?.openRequest("call")}
+            >
+              {HERO.ctaSecondary}
+            </Button>
           </div>
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-md items-end justify-center lg:max-w-none lg:justify-end">
+          {/* Grid pattern */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px)",
+              backgroundSize: "40px 40px",
+            }}
+          />
+
+          {/* Pink/magenta ambient glow */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(220,0,120,0.28) 0%, rgba(140,0,220,0.12) 45%, transparent 70%)",
+            }}
+          />
+
+          {/* Neon ring */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              border: "1px solid rgba(0,220,255,0.18)",
+              boxShadow: "0 0 32px 2px rgba(0,220,255,0.08) inset",
+            }}
+          />
+
+          {/* Floating card – top-left */}
+          <div className="absolute left-0 top-[22%] z-[2] max-w-[170px] rounded-xl border border-white/10 bg-[#0d0e1e]/90 px-4 py-3 shadow-lg backdrop-blur-sm">
+            <p className="font-[family-name:var(--font-display)] text-[22px] font-bold leading-none text-white">
+              {HERO.tag1Title}
+            </p>
+            <p className="mt-1 text-[12px] text-white/55">{HERO.tag1Sub}</p>
+          </div>
+
+          {/* Floating card – bottom-right */}
+          <div className="absolute bottom-[22%] right-0 z-[2] max-w-[200px] rounded-xl border border-white/10 bg-[#0d0e1e]/90 px-4 py-3 shadow-lg backdrop-blur-sm">
+            <p className="font-[family-name:var(--font-display)] text-[22px] font-bold leading-none text-white">
+              {HERO.tag2Title}
+            </p>
+            <p className="mt-1 text-[12px] text-white/55">{HERO.tag2Sub}</p>
+          </div>
+
+          {/* Tower – neon cyan glow */}
+          <Image
+            src="/brand/hero-tower.jpg"
+            alt="Telecom tower with antennas against a clear blue sky"
+            width={3430}
+            height={4572}
+            priority
+            className="relative z-[1] h-auto w-[min(100%,420px)] object-contain lg:w-[min(100%,520px)]"
+            style={{
+              filter:
+                "drop-shadow(0 0 18px rgba(0,230,255,0.65)) drop-shadow(0 0 48px rgba(0,180,255,0.35))",
+            }}
+          />
         </div>
       </div>
     </section>
