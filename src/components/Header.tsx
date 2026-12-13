@@ -23,6 +23,7 @@ export function Header() {
   const count = growth?.cart.length ?? 0;
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<"infra" | "infratech" | null>(null);
+  const [mobileSection, setMobileSection] = useState<"infra" | "infratech" | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -209,39 +210,95 @@ export function Header() {
 
       {open ? (
         <div className="max-h-[calc(100svh-5.5rem)] overflow-y-auto border-t border-white/10 bg-[#05070c] md:hidden">
-          <nav className="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-3 sm:px-6">
-            <p className="px-3 pt-2 text-[11px] font-semibold tracking-wide text-white/45 uppercase">
+          <nav className="mx-auto flex max-w-[1200px] flex-col px-4 py-3 sm:px-6">
+
+            {/* Digital Infrastructure – collapsible */}
+            <button
+              type="button"
+              aria-expanded={mobileSection === "infra"}
+              onClick={() =>
+                setMobileSection((s) => (s === "infra" ? null : "infra"))
+              }
+              className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-white hover:bg-white/5"
+            >
               {NAV.megaInfra.label}
-            </p>
-            {NAV.megaInfra.links.map((link) => (
-              <a
-                key={link.title}
-                href={`/${link.href}`}
-                onClick={(e) => {
-                  if (goToHash(link.href)) e.preventDefault();
-                  setOpen(false);
+              <span
+                aria-hidden
+                className="text-[12px] text-white/50 transition-transform duration-200"
+                style={{
+                  transform:
+                    mobileSection === "infra"
+                      ? "rotate(180deg)"
+                      : "rotate(0deg)",
                 }}
-                className="rounded-xl px-3 py-2.5 text-[14px] text-white/90 hover:bg-white/5"
               >
-                {link.title}
-              </a>
-            ))}
-            <p className="px-3 pt-3 text-[11px] font-semibold tracking-wide text-white/45 uppercase">
+                ▾
+              </span>
+            </button>
+            {mobileSection === "infra" && (
+              <div className="mb-1 ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-3">
+                {NAV.megaInfra.links.map((link) => (
+                  <a
+                    key={link.title}
+                    href={`/${link.href}`}
+                    onClick={(e) => {
+                      if (goToHash(link.href)) e.preventDefault();
+                      setOpen(false);
+                      setMobileSection(null);
+                    }}
+                    className="rounded-lg px-3 py-2.5 text-[14px] text-white/80 hover:bg-white/5 hover:text-white"
+                  >
+                    {link.title}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Infratech – collapsible */}
+            <button
+              type="button"
+              aria-expanded={mobileSection === "infratech"}
+              onClick={() =>
+                setMobileSection((s) =>
+                  s === "infratech" ? null : "infratech"
+                )
+              }
+              className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-[15px] font-semibold text-white hover:bg-white/5"
+            >
               {NAV.megaInfratech.label}
-            </p>
-            {NAV.megaInfratech.links.map((link) => (
-              <a
-                key={link.title}
-                href={`/${link.href}`}
-                onClick={(e) => {
-                  if (goToHash(link.href)) e.preventDefault();
-                  setOpen(false);
+              <span
+                aria-hidden
+                className="text-[12px] text-white/50 transition-transform duration-200"
+                style={{
+                  transform:
+                    mobileSection === "infratech"
+                      ? "rotate(180deg)"
+                      : "rotate(0deg)",
                 }}
-                className="rounded-xl px-3 py-2.5 text-[14px] text-white/90 hover:bg-white/5"
               >
-                {link.title}
-              </a>
-            ))}
+                ▾
+              </span>
+            </button>
+            {mobileSection === "infratech" && (
+              <div className="mb-1 ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-3">
+                {NAV.megaInfratech.links.map((link) => (
+                  <a
+                    key={link.title}
+                    href={`/${link.href}`}
+                    onClick={(e) => {
+                      if (goToHash(link.href)) e.preventDefault();
+                      setOpen(false);
+                      setMobileSection(null);
+                    }}
+                    className="rounded-lg px-3 py-2.5 text-[14px] text-white/80 hover:bg-white/5 hover:text-white"
+                  >
+                    {link.title}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Top-level links */}
             {NAV.links.map((link) => (
               <a
                 key={link.href}
@@ -249,19 +306,22 @@ export function Header() {
                 onClick={(e) => {
                   if (goToHash(link.href)) e.preventDefault();
                   setOpen(false);
+                  setMobileSection(null);
                 }}
-                className="rounded-xl px-3 py-3 text-[15px] font-medium text-white/90 hover:bg-white/5"
+                className="rounded-xl px-3 py-3 text-[15px] font-semibold text-white/90 hover:bg-white/5"
               >
                 {link.label}
               </a>
             ))}
+
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
+                setMobileSection(null);
                 req?.openRequest("call");
               }}
-              className="mt-2 inline-flex h-11 items-center justify-center rounded-full px-4 text-[14px] font-semibold text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)]"
+              className="mt-3 inline-flex h-11 items-center justify-center rounded-full px-4 text-[14px] font-semibold text-white [background-image:radial-gradient(97.54%_50.91%_at_50%_2.46%,#7B1B3D_0%,#EB1260_100%)]"
             >
               {UTIL.requestCall}
             </button>
