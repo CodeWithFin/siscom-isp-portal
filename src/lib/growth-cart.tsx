@@ -16,7 +16,7 @@ import {
   getProduct,
 } from "@/lib/growth-catalog";
 
-const STORAGE_KEY = "siscom-growth-cart-v1";
+const STORAGE_KEY = "siscom-growth-cart-v2";
 
 export type IspDetails = {
   name: string;
