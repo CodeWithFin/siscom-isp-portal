@@ -161,24 +161,61 @@ export function RequestSheet() {
           </div>
 
           {done ? (
-            <div className="mt-4">
-              <p className="tech-label text-slate">{def.status}</p>
+            <div className="mt-2 flex flex-col items-center text-center">
+              {/* Success ring + check */}
+              <div className="relative mb-6 flex h-20 w-20 items-center justify-center">
+                <div className="absolute inset-0 rounded-full bg-[#EB1260]/10" />
+                <div className="absolute inset-[6px] rounded-full bg-[#EB1260]/15" />
+                <div className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#EB1260] shadow-[0_0_24px_rgba(235,18,96,0.45)]">
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-5 w-5"
+                    aria-hidden
+                  >
+                    <path
+                      d="M4 10.5l4.5 4.5 7.5-9"
+                      stroke="#fff"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <p className="tech-label text-[#EB1260]">{def.status}</p>
               <h2
                 id="request-pane-title"
-                className="mt-2 text-[22px] font-semibold tracking-tight text-ink sm:text-[28px]"
+                className="mt-2 text-[24px] font-semibold tracking-tight text-ink sm:text-[30px]"
               >
                 Thank you. We&apos;ll be in touch.
               </h2>
-              <p className="mt-4 font-[family-name:var(--font-mono)] text-[16px] font-semibold text-ink">
-                {done.ref}
-              </p>
-              <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                A SISCOM associate will contact {done.contact} on {done.phone}.
+              <p className="mt-3 max-w-[38ch] text-[14px] leading-[1.55] text-slate">
+                A SISCOM associate will contact{" "}
+                <span className="font-medium text-ink">{done.contact}</span> on{" "}
+                <span className="font-medium text-ink">{done.phone}</span>.
                 {done.kind === "demo"
                   ? " Your free trial of up to 3 months starts when WASP goes live on your network."
                   : ""}
               </p>
-              <div className="mt-8">
+
+              {/* Reference badge */}
+              <div className="mt-6 flex w-full items-center justify-between gap-3 rounded-xl border border-steel bg-cloud px-4 py-3">
+                <span className="font-[family-name:var(--font-mono)] text-[13px] font-semibold tracking-widest text-ink">
+                  {done.ref}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void navigator.clipboard.writeText(done.ref)}
+                  className="shrink-0 rounded-lg border border-steel bg-paper px-3 py-1 text-[12px] font-medium text-slate transition hover:border-ink hover:text-ink"
+                  aria-label="Copy reference"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div className="mt-8 w-full">
                 <Button type="button" variant="primary" onClick={closeRequest}>
                   Done
                 </Button>
