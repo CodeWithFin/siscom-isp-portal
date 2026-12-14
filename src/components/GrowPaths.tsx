@@ -10,7 +10,7 @@ export function GrowPaths() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <p className="tech-label text-siscom">{GROW.eyebrow}</p>
         <h2 className="display-section mt-3 max-w-[22ch] text-paper">{GROW.title}</h2>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/60">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/80">
           {GROW.lede}
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:items-stretch">
@@ -25,7 +25,7 @@ export function GrowPaths() {
               <h3 className="mt-3 font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-paper sm:text-[16px]">
                 {card.title}
               </h3>
-              <p className="mt-1.5 flex-1 text-[13px] leading-[1.5] text-white/55">
+              <p className="mt-1.5 flex-1 text-[13px] leading-[1.5] text-white/75">
                 {card.body}
               </p>
               <div className="mt-auto pt-4">

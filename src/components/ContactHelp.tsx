@@ -26,7 +26,7 @@ export function ContactHelp() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <p className="tech-label text-siscom">{CONTACT.eyebrow}</p>
         <h2 className="display-section mt-3 text-paper">{CONTACT.title}</h2>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/60">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/80">
           {CONTACT.lede}
         </p>
 
@@ -50,7 +50,7 @@ export function ContactHelp() {
                     className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-[family-name:var(--font-mono)] text-[11px] font-semibold transition ${
                       selected
                         ? "bg-siscom text-white"
-                        : "bg-white/10 text-white/60 group-hover:bg-siscom/20 group-hover:text-siscom"
+                        : "bg-white/10 text-white/80 group-hover:bg-siscom/20 group-hover:text-siscom"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -70,7 +70,7 @@ export function ContactHelp() {
                 <h3 className="mt-2 font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-tight text-paper sm:text-[22px]">
                   {topic.label}
                 </h3>
-                <p className="mt-3 flex-1 text-[14px] leading-[1.5] text-white/60">
+                <p className="mt-3 flex-1 text-[14px] leading-[1.5] text-white/80">
                   {topic.hint}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
@@ -102,7 +102,7 @@ export function ContactHelp() {
             ) : (
               <div className="flex flex-1 flex-col justify-center">
                 <p className="tech-label text-siscom">Waiting for a topic</p>
-                <p className="mt-3 max-w-[32ch] text-[15px] leading-[1.5] text-white/55">
+                <p className="mt-3 max-w-[32ch] text-[15px] leading-[1.5] text-white/75">
                   Pick a topic on the left and we&apos;ll show you exactly where
                   to go.
                 </p>

@@ -14,7 +14,7 @@ export function WaspSection() {
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center lg:py-20">
         <div>
-          <p className="tech-label text-white/50">{WASP.eyebrow}</p>
+          <p className="tech-label text-white/65">{WASP.eyebrow}</p>
           <h2 className="display-section display-section-on-dark mt-3 max-w-[16ch]">
             {WASP.title}
           </h2>

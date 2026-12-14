@@ -45,25 +45,25 @@ export function Footer() {
   const [legal, setLegal] = useState<"privacy" | "terms" | null>(null);
 
   return (
-    <footer className="border-t border-steel bg-paper">
+    <footer className="border-t border-white/10 bg-black">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <SiscomLogo variant="footer" className="!h-7 opacity-90" />
-            <p className="mt-3 text-[13px] font-semibold text-ink">
+            <p className="mt-3 text-[13px] font-semibold text-white">
               {FOOTER.company}
             </p>
-            <p className="mt-1 text-[13px] text-slate">{FOOTER.address}</p>
+            <p className="mt-1 text-[13px] text-white/50">{FOOTER.address}</p>
           </div>
           {FOOTER.columns.map((col) => (
             <div key={col.title}>
-              <h4 className="text-[13px] font-semibold text-ink">{col.title}</h4>
+              <h4 className="text-[13px] font-semibold text-white">{col.title}</h4>
               <ul className="mt-3 space-y-2">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={`/${link.href}`}
-                      className="text-[13px] text-slate hover:text-siscom"
+                      className="text-[13px] text-white/50 hover:text-siscom"
                     >
                       {link.label}
                     </a>
@@ -74,10 +74,10 @@ export function Footer() {
           ))}
         </div>
 
-        <p className="mt-8 max-w-4xl text-[12px] leading-[1.5] text-slate">
+        <p className="mt-8 max-w-4xl text-[12px] leading-[1.5] text-white/35">
           {FOOTER.disclaimer}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-slate">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-white/40">
           <button
             type="button"
             className="font-medium hover:text-siscom"

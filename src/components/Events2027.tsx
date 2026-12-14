@@ -17,7 +17,7 @@ export function Events2027() {
         <h2 className="display-section mt-3 max-w-[20ch] text-paper">
           {EVENTS_2027.title}
         </h2>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/60">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/80">
           {EVENTS_2027.lede}
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -39,8 +39,8 @@ export function Events2027() {
                   SISCOM ISP meetup
                 </h3>
                 <p className="mt-1 text-[13px] text-white/70">{ev.place}</p>
-                <p className="text-[12px] text-white/50">{ev.when}</p>
-                <p className="mt-1 text-[12px] font-medium text-white/50">
+                <p className="text-[12px] text-white/65">{ev.when}</p>
+                <p className="mt-1 text-[12px] font-medium text-white/65">
                   {ev.status}
                 </p>
                 <div className="mt-3">

@@ -54,7 +54,7 @@ function OverlayConfigure() {
   return (
     <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4">
       <div className="rounded-2xl border border-white/15 bg-black/55 px-3.5 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md">
-        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/55 uppercase">
+        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/75 uppercase">
           Configure
         </p>
         <ul className="mt-2 space-y-2">
@@ -78,7 +78,7 @@ function OverlayScore() {
   return (
     <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4">
       <div className="rounded-2xl border border-white/15 bg-black/55 px-3.5 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md">
-        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/55 uppercase">
+        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/75 uppercase">
           Top signals
         </p>
         <ul className="mt-2 space-y-2">
@@ -102,7 +102,7 @@ function OverlayGrow() {
   return (
     <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4">
       <div className="rounded-2xl border border-white/15 bg-black/55 px-3.5 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-md">
-        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/55 uppercase">
+        <p className="text-[10px] font-semibold tracking-[0.08em] text-white/75 uppercase">
           Growth
         </p>
         <ul className="mt-2 space-y-2">
@@ -205,7 +205,7 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
           <h2 className="display-section mt-3 text-paper">
             From cart to live network in four steps.
           </h2>
-          <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-white/60 sm:text-[16px]">
+          <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-white/80 sm:text-[16px]">
             No land title needed. You lease what you use and pay monthly.
           </p>
         </div>
@@ -236,7 +236,7 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
               <h3 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-semibold tracking-tight text-paper">
                 {step.t}
               </h3>
-              <p className="mt-1.5 text-[14px] leading-[1.45] text-white/55">
+              <p className="mt-1.5 text-[14px] leading-[1.45] text-white/75">
                 {step.d}
               </p>
             </li>
