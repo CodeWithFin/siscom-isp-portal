@@ -10,7 +10,7 @@ export function PartnerCase() {
   return (
     <section
       id="partner"
-      className="scroll-mt-20 border-b border-navy/20 bg-navy-deep lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-steel bg-paper lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#05070c] text-white lg:grid lg:grid-cols-[1.1fr_0.9fr]">

@@ -10,22 +10,22 @@ export function InfratechGrid() {
   return (
     <section
       id="infratech"
-      className="scroll-mt-20 border-b border-navy/20 bg-navy-mid lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-indigo/20 bg-[#f4f0ff] lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <p className="tech-label text-siscom">{INFRATECH.eyebrow}</p>
-        <h2 className="display-section mt-3 max-w-[18ch] text-paper">{INFRATECH.title}</h2>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/60">
+        <h2 className="display-section mt-3 max-w-[18ch]">{INFRATECH.title}</h2>
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-indigo/70">
           {INFRATECH.lede}
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {INFRATECH.items.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-5"
+              className="flex flex-col rounded-2xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.08)]"
             >
-              <h3 className="text-[16px] font-semibold text-paper">{item.title}</h3>
-              <p className="mt-2 flex-1 text-[13px] leading-[1.45] text-white/55">
+              <h3 className="text-[16px] font-semibold text-ink">{item.title}</h3>
+              <p className="mt-2 flex-1 text-[13px] leading-[1.45] text-slate">
                 {item.body}
               </p>
               <div className="mt-4">
