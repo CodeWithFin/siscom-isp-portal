@@ -17,29 +17,78 @@ export function Hero() {
   const req = useRequestOptional();
 
   return (
-    <section className="relative overflow-hidden bg-[#05070c] text-white">
+    <section
+      className="relative overflow-hidden text-white"
+      style={{
+        background:
+          "radial-gradient(120% 90% at 80% 20%, #1a0f4a 0%, #05071a 60%)",
+      }}
+    >
+      {/* Grid pattern – fades in from the left */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_20%,#1a0f2e_0%,#05070c_55%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "linear-gradient(90deg,transparent,#000 40%,#000)",
+          WebkitMaskImage: "linear-gradient(90deg,transparent,#000 40%,#000)",
+        }}
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-8 lg:pb-0 lg:pt-14">
-        <div className="max-w-xl self-center lg:pb-20">
-          <p className="tech-label text-white/55">{HERO.kick}</p>
-          <h1 className="mt-4 font-[family-name:var(--font-hero)] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-white sm:text-[52px] lg:text-[64px]">
+      <div className="relative mx-auto grid min-h-[620px] max-w-6xl items-end gap-6 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+        {/* Copy */}
+        <div className="self-center py-14 lg:pb-[120px] lg:pt-14">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border border-[#ff2d8f] px-[14px] py-[6px] text-[14px] font-bold text-white"
+            style={{
+              boxShadow:
+                "0 0 18px rgba(255,45,143,0.4), inset 0 0 12px rgba(255,45,143,0.2)",
+            }}
+          >
+            {HERO.kick}
+          </span>
+
+          <h1
+            className="mt-5 font-[family-name:var(--font-hero)] font-semibold leading-[1.02] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(44px,7.4vw,92px)" }}
+          >
             {HERO.titleBefore}
-            {HERO.titleNeon}
+            <span
+              style={{
+                color: "#5ee6ff",
+                textShadow:
+                  "0 0 8px rgba(94,230,255,0.8), 0 0 28px rgba(94,230,255,0.53), 0 0 60px rgba(94,230,255,0.33)",
+              }}
+            >
+              {HERO.titleNeon}
+            </span>
             {HERO.titleMid}
-            <span className="text-siscom">{HERO.titlePink}</span>
+            <span
+              style={{
+                color: "#ff2d8f",
+                textShadow:
+                  "0 0 10px rgba(255,45,143,0.67), 0 0 36px rgba(255,45,143,0.4)",
+              }}
+            >
+              {HERO.titlePink}
+            </span>
           </h1>
-          <p className="mt-5 max-w-[42ch] text-[15px] leading-[1.55] text-white/72 sm:text-[17px]">
+
+          <p
+            className="mt-[22px] max-w-[48ch] text-[#d4d7f5]"
+            style={{ fontSize: "clamp(17px,1.6vw,20px)" }}
+          >
             {HERO.lede}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="mt-[30px] flex flex-wrap gap-3">
             <Button
               type="button"
               variant="primary"
               onClick={() => scrollToHash("#infrastructure")}
+              style={{ boxShadow: "0 0 24px rgba(255,45,143,0.53)" }}
             >
               {HERO.ctaPrimary}
             </Button>
@@ -47,73 +96,75 @@ export function Hero() {
               type="button"
               variant="outlineLight"
               onClick={() => req?.openRequest("call")}
+              style={{
+                background: "transparent",
+                borderColor: "#5ee6ff",
+                boxShadow: "0 0 16px rgba(94,230,255,0.27)",
+              }}
             >
               {HERO.ctaSecondary}
             </Button>
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-md items-end justify-center lg:max-w-none lg:justify-end">
-          {/* Grid pattern */}
+        {/* Image column */}
+        <div className="relative flex items-end justify-center">
+          {/* Neon ring – sits at the bottom of the image */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute bottom-[60px] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full opacity-70"
             style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px)",
-              backgroundSize: "40px 40px",
+              border: "2px solid #ff2d8f",
+              boxShadow:
+                "0 0 30px rgba(255,45,143,0.53), inset 0 0 30px rgba(255,45,143,0.33)",
             }}
           />
 
-          {/* Pink/magenta ambient glow */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(220,0,120,0.28) 0%, rgba(140,0,220,0.12) 45%, transparent 70%)",
-            }}
-          />
-
-          {/* Neon ring */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              border: "1px solid rgba(0,220,255,0.18)",
-              boxShadow: "0 0 32px 2px rgba(0,220,255,0.08) inset",
-            }}
-          />
-
-          {/* Floating card – top-left */}
-          <div className="absolute left-0 top-[22%] z-[2] max-w-[170px] rounded-xl border border-white/10 bg-[#0d0e1e]/90 px-4 py-3 shadow-lg backdrop-blur-sm">
-            <p className="font-[family-name:var(--font-display)] text-[22px] font-bold leading-none text-white">
-              {HERO.tag1Title}
-            </p>
-            <p className="mt-1 text-[12px] text-white/55">{HERO.tag1Sub}</p>
-          </div>
-
-          {/* Floating card – bottom-right */}
-          <div className="absolute bottom-[22%] right-0 z-[2] max-w-[200px] rounded-xl border border-white/10 bg-[#0d0e1e]/90 px-4 py-3 shadow-lg backdrop-blur-sm">
-            <p className="font-[family-name:var(--font-display)] text-[22px] font-bold leading-none text-white">
-              {HERO.tag2Title}
-            </p>
-            <p className="mt-1 text-[12px] text-white/55">{HERO.tag2Sub}</p>
-          </div>
-
-          {/* Tower – neon cyan glow */}
+          {/* Student hero image */}
           <Image
-            src="/brand/hero-tower.jpg"
-            alt="Telecom tower with antennas against a clear blue sky"
-            width={3430}
-            height={4572}
+            src="/brand/hero-wifi.webp"
+            alt="A smiling student using her phone, lit in neon pink and cyan"
+            width={760}
+            height={939}
             priority
-            className="relative z-[1] h-auto w-[min(100%,420px)] object-contain lg:w-[min(100%,520px)]"
+            className="relative z-[1] h-auto w-[min(100%,500px)] object-contain"
             style={{
-              filter:
-                "drop-shadow(0 0 18px rgba(0,230,255,0.65)) drop-shadow(0 0 48px rgba(0,180,255,0.35))",
+              filter: "drop-shadow(0 0 30px rgba(255,45,143,0.27))",
             }}
           />
+
+          {/* Floating tag – top-left */}
+          <div
+            className="absolute left-0 top-[26%] z-[2] flex flex-col rounded-[14px] border border-[rgba(94,230,255,0.53)] px-[14px] py-[10px] backdrop-blur-md"
+            style={{
+              background: "rgba(5,7,26,0.8)",
+              boxShadow: "0 0 18px rgba(94,230,255,0.2)",
+            }}
+          >
+            <strong className="font-[family-name:var(--font-display)] text-[20px] font-bold leading-none text-white">
+              {HERO.tag1Title}
+            </strong>
+            <span className="mt-1 text-[12px] text-[#c9cdef]">
+              {HERO.tag1Sub}
+            </span>
+          </div>
+
+          {/* Floating tag – mid-right */}
+          <div
+            className="absolute right-0 top-[52%] z-[2] flex flex-col rounded-[14px] border px-[14px] py-[10px] backdrop-blur-md"
+            style={{
+              background: "rgba(5,7,26,0.8)",
+              borderColor: "rgba(255,45,143,0.6)",
+              boxShadow: "0 0 18px rgba(255,45,143,0.27)",
+            }}
+          >
+            <strong className="font-[family-name:var(--font-display)] text-[20px] font-bold leading-none text-white">
+              {HERO.tag2Title}
+            </strong>
+            <span className="mt-1 text-[12px] text-[#c9cdef]">
+              {HERO.tag2Sub}
+            </span>
+          </div>
         </div>
       </div>
     </section>
