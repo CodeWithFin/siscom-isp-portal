@@ -5,22 +5,22 @@ export function NewsCampaigns() {
   return (
     <section
       id="news"
-      className="scroll-mt-20 border-b border-steel bg-cloud lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-navy/20 bg-navy-mid lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <p className="tech-label text-slate">{NEWS.eyebrow}</p>
-        <h2 className="display-section mt-3 max-w-[18ch]">{NEWS.title}</h2>
+        <p className="tech-label text-siscom">{NEWS.eyebrow}</p>
+        <h2 className="display-section mt-3 max-w-[18ch] text-paper">{NEWS.title}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3 md:items-stretch">
           {NEWS.items.map((item) => (
             <article
               key={item.title}
-              className="flex h-full flex-col rounded-3xl border border-steel bg-paper p-5 shadow-[var(--shadow-technical-card)] sm:p-6"
+              className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-6"
             >
               <p className="tech-label text-siscom">{item.tag}</p>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-[17px] font-semibold leading-snug tracking-tight text-ink sm:text-[18px]">
+              <h3 className="mt-3 font-[family-name:var(--font-display)] text-[17px] font-semibold leading-snug tracking-tight text-paper sm:text-[18px]">
                 {item.title}
               </h3>
-              <p className="mt-2 flex-1 text-[13.5px] leading-[1.5] text-slate">
+              <p className="mt-2 flex-1 text-[13.5px] leading-[1.5] text-white/55">
                 {item.body}
               </p>
               <div className="mt-auto pt-5">

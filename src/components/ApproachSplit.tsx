@@ -20,14 +20,14 @@ export function ApproachSplit() {
   return (
     <section
       id="approach"
-      className="scroll-mt-20 border-b border-steel bg-cloud lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-steel bg-[#f4f0ff] lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <p className="tech-label text-slate">{APPROACH.eyebrow}</p>
+        <p className="tech-label text-siscom">{APPROACH.eyebrow}</p>
         <h2 className="display-section mt-3 max-w-[20ch]">{APPROACH.title}</h2>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:items-stretch">
-          <div className="flex h-full flex-col rounded-3xl border border-steel bg-paper p-5 shadow-[var(--shadow-technical-card)] sm:p-7">
+          <div className="flex h-full flex-col rounded-3xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.10)] sm:p-7">
             <p className="tech-label text-siscom">{APPROACH.lease.label}</p>
             <h3 className="mt-2 text-[20px] font-semibold text-ink sm:text-[22px]">
               {APPROACH.lease.title}
@@ -64,7 +64,7 @@ export function ApproachSplit() {
             </div>
           </div>
 
-          <div className="flex h-full flex-col rounded-3xl border border-steel bg-paper p-5 shadow-[var(--shadow-technical-card)] sm:p-7">
+          <div className="flex h-full flex-col rounded-3xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.10)] sm:p-7">
             <p className="tech-label text-siscom">{APPROACH.partner.label}</p>
             <h3 className="mt-2 text-[20px] font-semibold text-ink sm:text-[22px]">
               {APPROACH.partner.title}

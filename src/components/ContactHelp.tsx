@@ -21,12 +21,12 @@ export function ContactHelp() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-b border-steel bg-cloud lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-navy/20 bg-navy-mid lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <p className="tech-label text-slate">{CONTACT.eyebrow}</p>
-        <h2 className="display-section mt-3">{CONTACT.title}</h2>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-slate">
+        <p className="tech-label text-siscom">{CONTACT.eyebrow}</p>
+        <h2 className="display-section mt-3 text-paper">{CONTACT.title}</h2>
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/60">
           {CONTACT.lede}
         </p>
 
@@ -40,22 +40,22 @@ export function ContactHelp() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActive(t.id)}
-                  className={`group flex min-h-[4.5rem] items-center gap-3 rounded-2xl border px-4 py-4 text-left shadow-[var(--shadow-technical-card)] transition ${
+                  className={`group flex min-h-[4.5rem] items-center gap-3 rounded-2xl border px-4 py-4 text-left transition ${
                     selected
-                      ? "border-siscom bg-[#F8E8F0] ring-1 ring-siscom/20"
-                      : "border-steel bg-paper hover:border-siscom/35 hover:bg-[#F8E8F0]/40"
+                      ? "border-siscom bg-siscom/15 ring-1 ring-siscom/30"
+                      : "border-white/10 bg-white/5 hover:border-siscom/35 hover:bg-siscom/10"
                   }`}
                 >
                   <span
                     className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-[family-name:var(--font-mono)] text-[11px] font-semibold transition ${
                       selected
                         ? "bg-siscom text-white"
-                        : "bg-cloud text-slate group-hover:bg-siscom/10 group-hover:text-siscom"
+                        : "bg-white/10 text-white/60 group-hover:bg-siscom/20 group-hover:text-siscom"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[14px] font-semibold leading-snug text-ink sm:text-[15px]">
+                  <span className="text-[14px] font-semibold leading-snug text-paper sm:text-[15px]">
                     {t.label}
                   </span>
                 </button>
@@ -63,14 +63,14 @@ export function ContactHelp() {
             })}
           </div>
 
-          <div className="flex min-h-[14rem] flex-col rounded-3xl border border-steel bg-paper p-5 shadow-[var(--shadow-technical-card)] sm:p-7">
+          <div className="flex min-h-[14rem] flex-col rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-7">
             {topic ? (
               <>
                 <p className="tech-label text-siscom">Next step</p>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-tight text-ink sm:text-[22px]">
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-tight text-paper sm:text-[22px]">
                   {topic.label}
                 </h3>
-                <p className="mt-3 flex-1 text-[14px] leading-[1.5] text-slate">
+                <p className="mt-3 flex-1 text-[14px] leading-[1.5] text-white/60">
                   {topic.hint}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
@@ -101,8 +101,8 @@ export function ContactHelp() {
               </>
             ) : (
               <div className="flex flex-1 flex-col justify-center">
-                <p className="tech-label text-slate">Waiting for a topic</p>
-                <p className="mt-3 max-w-[32ch] text-[15px] leading-[1.5] text-slate">
+                <p className="tech-label text-siscom">Waiting for a topic</p>
+                <p className="mt-3 max-w-[32ch] text-[15px] leading-[1.5] text-white/55">
                   Pick a topic on the left and we&apos;ll show you exactly where
                   to go.
                 </p>
