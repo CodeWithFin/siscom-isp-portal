@@ -26,8 +26,8 @@ export function NewsCampaigns() {
               <div className="mt-auto pt-5">
                 <Button
                   href={item.href}
-                  variant="outline"
-                  className="!min-h-10 !px-4 !text-[13px]"
+                  variant="primary"
+                  className="!min-h-9 !px-4 !text-[12px]"
                 >
                   {item.cta.replace(/\s*→\s*$/, "")}
                   <span aria-hidden className="ml-1">
