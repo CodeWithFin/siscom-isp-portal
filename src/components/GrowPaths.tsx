@@ -31,8 +31,8 @@ export function GrowPaths() {
               <div className="mt-auto pt-4">
                 <Button
                   href={card.href}
-                  variant="outlineLight"
-                  className="!min-h-8 !px-3 !text-[12px] !border-[#EB1260] !text-[#EB1260]"
+                  variant="primary"
+                  className="!min-h-9 !px-4 !text-[12px]"
                 >
                   {card.cta.replace(/\s*→\s*$/, "")}
                   <span aria-hidden className="ml-1">
