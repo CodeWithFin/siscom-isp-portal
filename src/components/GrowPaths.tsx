@@ -17,22 +17,22 @@ export function GrowPaths() {
           {GROW.cards.map((card, i) => (
             <article
               key={card.title}
-              className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-5 shadow-[0_2px_16px_rgba(0,0,0,0.3)] transition hover:border-siscom/40 hover:bg-white/8 sm:p-6"
+              className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[0_2px_16px_rgba(0,0,0,0.3)] transition hover:border-siscom/40 hover:bg-white/8 sm:p-5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-siscom/20 font-[family-name:var(--font-mono)] text-[11px] font-semibold text-siscom transition group-hover:bg-siscom/30">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-siscom/20 font-[family-name:var(--font-mono)] text-[10px] font-semibold text-siscom transition group-hover:bg-siscom/30">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-tight text-paper sm:text-[18px]">
+              <h3 className="mt-3 font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-paper sm:text-[16px]">
                 {card.title}
               </h3>
-              <p className="mt-2 flex-1 text-[14px] leading-[1.5] text-white/55">
+              <p className="mt-1.5 flex-1 text-[13px] leading-[1.5] text-white/55">
                 {card.body}
               </p>
-              <div className="mt-auto pt-5">
+              <div className="mt-auto pt-4">
                 <Button
                   href={card.href}
                   variant="outline"
-                  className="!min-h-10 !px-4 !text-[13px]"
+                  className="!min-h-8 !px-3 !text-[12px]"
                 >
                   {card.cta.replace(/\s*→\s*$/, "")}
                   <span aria-hidden className="ml-1">

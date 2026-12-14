@@ -27,7 +27,7 @@ export function ApproachSplit() {
         <h2 className="display-section mt-3 max-w-[20ch]">{APPROACH.title}</h2>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:items-stretch">
-          <div className="flex h-full flex-col rounded-3xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.08)] sm:p-7">
+          <div className="flex h-full flex-col rounded-2xl border border-indigo/20 bg-white p-4 shadow-[0_4px_24px_rgba(17,18,124,0.08)] sm:p-6">
             <p className="tech-label text-siscom">{APPROACH.lease.label}</p>
             <h3 className="mt-2 text-[20px] font-semibold text-ink sm:text-[22px]">
               {APPROACH.lease.title}
@@ -64,7 +64,7 @@ export function ApproachSplit() {
             </div>
           </div>
 
-          <div className="flex h-full flex-col rounded-3xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.08)] sm:p-7">
+          <div className="flex h-full flex-col rounded-2xl border border-indigo/20 bg-white p-4 shadow-[0_4px_24px_rgba(17,18,124,0.08)] sm:p-6">
             <p className="tech-label text-siscom">{APPROACH.partner.label}</p>
             <h3 className="mt-2 text-[20px] font-semibold text-ink sm:text-[22px]">
               {APPROACH.partner.title}

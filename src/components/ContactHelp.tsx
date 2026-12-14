@@ -63,7 +63,7 @@ export function ContactHelp() {
             })}
           </div>
 
-          <div className="flex min-h-[14rem] flex-col rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-7">
+          <div className="flex min-h-[12rem] flex-col rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5">
             {topic ? (
               <>
                 <p className="tech-label text-siscom">Next step</p>

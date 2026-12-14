@@ -22,10 +22,10 @@ export function InfratechGrid() {
           {INFRATECH.items.map((item) => (
             <div
               key={item.title}
-              className="flex flex-col rounded-2xl border border-indigo/20 bg-white p-5 shadow-[0_4px_24px_rgba(17,18,124,0.08)]"
+              className="flex flex-col rounded-xl border border-indigo/20 bg-white p-4 shadow-[0_4px_24px_rgba(17,18,124,0.08)]"
             >
-              <h3 className="text-[16px] font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 flex-1 text-[13px] leading-[1.45] text-slate">
+              <h3 className="text-[14px] font-semibold text-ink">{item.title}</h3>
+              <p className="mt-1.5 flex-1 text-[12px] leading-[1.45] text-slate">
                 {item.body}
               </p>
               <div className="mt-4">

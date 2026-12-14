@@ -14,7 +14,7 @@ export function NewsCampaigns() {
           {NEWS.items.map((item) => (
             <article
               key={item.title}
-              className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-6"
+              className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm sm:p-5"
             >
               <p className="tech-label text-siscom">{item.tag}</p>
               <h3 className="mt-3 font-[family-name:var(--font-display)] text-[17px] font-semibold leading-snug tracking-tight text-paper sm:text-[18px]">

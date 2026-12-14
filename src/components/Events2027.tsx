@@ -26,7 +26,7 @@ export function Events2027() {
             return (
               <article
                 key={ev.m}
-                className={`rounded-2xl border p-4 ${
+                className={`rounded-xl border p-3 ${
                   ev.on
                     ? "border-siscom/50 bg-siscom/10"
                     : "border-white/10 bg-white/5"

@@ -41,12 +41,12 @@ export function WaspSection() {
           {WASP.tiles.map((tile) => (
             <div
               key={tile.title}
-              className="rounded-2xl border border-white/15 bg-white/5 p-5"
+              className="rounded-xl border border-white/15 bg-white/5 p-4"
             >
-              <h3 className="text-[15px] font-semibold text-paper">
+              <h3 className="text-[13px] font-semibold text-paper">
                 {tile.title}
               </h3>
-              <p className="mt-2 text-[13px] leading-[1.45] text-white/65">
+              <p className="mt-1.5 text-[12px] leading-[1.45] text-white/65">
                 {tile.body}
               </p>
             </div>
