@@ -2,6 +2,7 @@
 
 import { QUICK_START } from "@/lib/site-content";
 import { useRequestOptional } from "@/lib/request-context";
+import { Button } from "@/components/ui/Button";
 
 function scrollToHash(hash: string) {
   const id = hash.replace(/^#/, "");
@@ -33,11 +34,19 @@ export function QuickStart() {
                 className={className}
                 onClick={() => req?.openRequest(item.request)}
               >
-                <span>
+                <span className="flex flex-col gap-2">
                   <b className="block font-[family-name:var(--font-display)] text-[15px] font-semibold text-paper">
                     {item.title}
                   </b>
                   <span className="text-[12px] text-white/60">{item.sub}</span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="!min-h-8 !px-3.5 !text-[11px] !text-[#EB1260] mt-1 self-start"
+                    onClick={(e) => { e.stopPropagation(); req?.openRequest(item.request); }}
+                  >
+                    Get started →
+                  </Button>
                 </span>
               </button>
             );
@@ -53,11 +62,19 @@ export function QuickStart() {
                 scrollToHash(item.href);
               }}
             >
-              <span>
+              <span className="flex flex-col gap-2">
                 <b className="block font-[family-name:var(--font-display)] text-[15px] font-semibold text-paper">
                   {item.title}
                 </b>
                 <span className="text-[12px] text-white/60">{item.sub}</span>
+                <Button
+                  href={item.href}
+                  variant="outline"
+                  className="!min-h-8 !px-3.5 !text-[11px] !text-[#EB1260] mt-1 self-start"
+                  onClick={(e) => { e.preventDefault(); scrollToHash(item.href); }}
+                >
+                  Explore →
+                </Button>
               </span>
             </a>
           );
