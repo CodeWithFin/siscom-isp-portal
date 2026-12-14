@@ -31,11 +31,11 @@ export default function HomePage() {
 
         <section
           id="infrastructure"
-          className="scroll-mt-20 border-b border-steel bg-[#f7f7f5] lg:scroll-mt-24"
+          className="scroll-mt-20 border-b border-navy/20 bg-navy-deep lg:scroll-mt-24"
         >
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-            <p className="tech-label text-slate">{INFRA.eyebrow}</p>
-            <h2 className="display-section mt-3 max-w-[18ch]">{INFRA.title}</h2>
+            <p className="tech-label text-siscom">{INFRA.eyebrow}</p>
+            <h2 className="display-section mt-3 max-w-[18ch] text-paper">{INFRA.title}</h2>
             <div className="mt-8 sm:mt-10">
               <CatalogueMarketplace />
             </div>

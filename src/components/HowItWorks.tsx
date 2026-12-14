@@ -197,15 +197,15 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-20 border-b border-steel bg-paper lg:scroll-mt-24"
+      className="scroll-mt-20 border-b border-navy/20 bg-navy-deep lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
-          <p className="tech-label text-slate">How it works</p>
-          <h2 className="display-section mt-3">
+          <p className="tech-label text-siscom">How it works</p>
+          <h2 className="display-section mt-3 text-paper">
             From cart to live network in four steps.
           </h2>
-          <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-slate sm:text-[16px]">
+          <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-white/60 sm:text-[16px]">
             No land title needed. You lease what you use and pay monthly.
           </p>
         </div>
@@ -233,10 +233,10 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
                 <StepOverlay kind={step.overlay} />
               </div>
 
-              <h3 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-semibold tracking-tight text-ink">
+              <h3 className="mt-4 font-[family-name:var(--font-display)] text-[18px] font-semibold tracking-tight text-paper">
                 {step.t}
               </h3>
-              <p className="mt-1.5 text-[14px] leading-[1.45] text-slate">
+              <p className="mt-1.5 text-[14px] leading-[1.45] text-white/55">
                 {step.d}
               </p>
             </li>
