@@ -15,7 +15,7 @@ export function QuickStart() {
   const req = useRequestOptional();
 
   return (
-    <div className="relative z-[3] -mt-8 px-4 sm:-mt-10 sm:px-6">
+    <div className="relative z-[3] -mt-8 bg-navy-mid px-4 sm:-mt-10 sm:px-6">
       <nav
         aria-label="Start here"
         className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-white shadow-xl sm:grid-cols-2 lg:grid-cols-4"

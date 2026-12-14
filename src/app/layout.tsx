@@ -70,7 +70,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${inter.variable} ${display.variable} ${hero.variable} ${chivo.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      <body className="flex min-h-full flex-col bg-navy-mid text-ink">
         <Providers>{children}</Providers>
       </body>
     </html>
