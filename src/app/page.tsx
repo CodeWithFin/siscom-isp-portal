@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { Header, HeaderSpacer } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { QuickStart } from "@/components/QuickStart";
 import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { PartnerCase } from "@/components/PartnerCase";
@@ -24,6 +25,7 @@ export default function HomePage() {
 
       <main className="flex-1 min-w-0 overflow-x-clip">
         <Hero />
+        <QuickStart />
         <GrowPaths />
         <ApproachSplit />
 
