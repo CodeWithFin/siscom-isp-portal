@@ -202,7 +202,7 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
           <p className="tech-label text-siscom">How it works</p>
-          <h2 className="display-section mt-3 text-paper">
+          <h2 className="display-section display-section-on-dark mt-3">
             From cart to live network in four steps.
           </h2>
           <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-white/80 sm:text-[16px]">

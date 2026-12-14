@@ -1,7 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header, HeaderSpacer } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { QuickStart } from "@/components/QuickStart";
 import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { PartnerCase } from "@/components/PartnerCase";
@@ -25,7 +24,6 @@ export default function HomePage() {
 
       <main className="flex-1 min-w-0 overflow-x-clip">
         <Hero />
-        <QuickStart />
         <GrowPaths />
         <ApproachSplit />
 
@@ -35,7 +33,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
             <p className="tech-label text-siscom">{INFRA.eyebrow}</p>
-            <h2 className="display-section mt-3 max-w-[18ch] text-paper">{INFRA.title}</h2>
+            <h2 className="display-section display-section-on-dark mt-3 max-w-[18ch]">{INFRA.title}</h2>
             <div className="mt-8 sm:mt-10">
               <CatalogueMarketplace />
             </div>

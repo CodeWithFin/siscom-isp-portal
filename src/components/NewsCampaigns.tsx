@@ -9,7 +9,7 @@ export function NewsCampaigns() {
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <p className="tech-label text-siscom">{NEWS.eyebrow}</p>
-        <h2 className="display-section mt-3 max-w-[18ch] text-paper">{NEWS.title}</h2>
+        <h2 className="display-section display-section-on-dark mt-3 max-w-[18ch]">{NEWS.title}</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3 md:items-stretch">
           {NEWS.items.map((item) => (
             <article

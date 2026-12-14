@@ -9,7 +9,7 @@ export function GrowPaths() {
     >
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
         <p className="tech-label text-siscom">{GROW.eyebrow}</p>
-        <h2 className="display-section mt-3 max-w-[22ch] text-paper">{GROW.title}</h2>
+        <h2 className="display-section display-section-on-dark mt-3 max-w-[22ch]">{GROW.title}</h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.5] text-white/80">
           {GROW.lede}
         </p>
