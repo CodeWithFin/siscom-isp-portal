@@ -52,7 +52,7 @@ export function PartnerCase() {
       id="partner"
       className="scroll-mt-20 border-b border-steel bg-paper lg:scroll-mt-24"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-10">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)] lg:items-center lg:gap-12">
         <div className="flex flex-col">
           <p className="text-xs font-semibold tracking-[0.14em] text-siscom">{label}</p>
           <h2 className="mt-2 text-[clamp(24px,4vw,36px)] font-semibold text-ink">
