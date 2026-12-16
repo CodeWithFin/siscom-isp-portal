@@ -7,7 +7,6 @@ import { ApproachSplit } from "@/components/ApproachSplit";
 import { PartnerCase } from "@/components/PartnerCase";
 import { WaspSection } from "@/components/WaspSection";
 import { InfratechGrid } from "@/components/InfratechGrid";
-import { Events2027 } from "@/components/Events2027";
 import { MkashCapital } from "@/components/MkashCapital";
 import { HowItWorks } from "@/components/HowItWorks";
 import { NewsCampaigns } from "@/components/NewsCampaigns";
@@ -45,7 +44,6 @@ export default function HomePage() {
         <PartnerCase />
         <WaspSection />
         <InfratechGrid />
-        <Events2027 />
         <MkashCapital />
         <HowItWorks steps={[...HOW.steps]} />
         <NewsCampaigns />

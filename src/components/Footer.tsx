@@ -62,7 +62,7 @@ export function Footer() {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a
-                      href={`/${link.href}`}
+                      href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                       className="text-[13px] text-white/50 hover:text-siscom"
                     >
                       {link.label}

@@ -122,16 +122,38 @@ export const INFRA = {
   addCta: "Add to cart",
 } as const;
 
-export const PARTNER_CASE = {
-  label: "Case study",
-  title:
-    "SISCOM partners with Netco to roll out the network at the Cooperative University.",
-  body: "Be next in line. Bring us your zone and grow with SISCOM.",
-  cta: "Partner with SISCOM",
-  stats: [
-    { label: "Model", value: "Joint venture" },
-    { label: "Zones", value: "Universities and new hotspots" },
-    { label: "Outcome", value: "Partner with SISCOM and scale" },
+const MEDIA = "https://www.siscom.tech/partners/videos";
+
+export const PORTFOLIO = {
+  title: "Portfolio highlights",
+  items: [
+    {
+      name: "Paix",
+      body: "is a carrier-neutral data centre operator providing Tier III colocation facilities across Africa. Siscom partners with PAIX to deliver co-location, connectivity and digital infrastructure.",
+      tags: ["Data Centre", "Tier III", "Colocation partner"],
+      image: "/partners/paix-poster.jpg",
+      imageAlt: "PAIX data centre facility briefing with Siscom team",
+      caption: "Africa's carrier-neutral data centre backbone",
+      video: `${MEDIA}/paix.mp4`,
+    },
+    {
+      name: "NETCO",
+      body: "is an internet service provider connecting homes, businesses and campuses. Siscom financed its colocation at PAIX, its ASN, cross-connectivity and Cisco equipment.",
+      tags: ["ISP", "PAIX · Tier III", "EduConnect partner"],
+      image: "/partners/navon-poster.jpg",
+      imageAlt: "NETCO video thumbnail",
+      caption: "Connecting campuses from PAIX to the last mile",
+      video: `${MEDIA}/navon.mp4`,
+    },
+    {
+      name: "Lyrid",
+      body: "is a next-generation multi-cloud PaaS that automates deployment, Kubernetes, managed databases and storage. Siscom co-locates Lyrid's infrastructure at Tier III facilities in Kenya.",
+      tags: ["Cloud PaaS", "Tier III", "Nairobi · Kenya"],
+      image: "/partners/lyrid-poster.jpg",
+      imageAlt: "Lyrid cloud platform video thumbnail",
+      caption: "Next-generation cloud infrastructure, Nairobi-based",
+      video: `${MEDIA}/lyrid.mp4`,
+    },
   ],
 } as const;
 
@@ -207,7 +229,7 @@ export const INFRATECH = {
 } as const;
 
 export const EVENTS_2027 = {
-  eyebrow: "Events",
+  eyebrow: "SISCOM events",
   title: "SISCOM ISP meetups, every month in 2027.",
   lede: "Meet other ISP owners, see the infrastructure up close and talk to our team. We start at PAIX Data Centres on 26 January.",
   items: [
@@ -257,7 +279,7 @@ export const MKASH = {
 export const HOW = {
   eyebrow: "How it works",
   title: "From cart to live network in four steps.",
-  lede: "No land title needed. You lease what you use and pay monthly.",
+  lede: "No collateral needed. You lease what you use and pay monthly.",
   steps: [
     {
       n: "1",
@@ -410,7 +432,7 @@ export const NAV = {
         href: "#infrastructure",
       },
       {
-        title: "Fibre: dark fibre and L2",
+        title: "Capacity and fibre",
         sub: "Dark fibre pairs and Layer 2 transport",
         href: "#infrastructure",
       },
@@ -448,9 +470,7 @@ export const NAV = {
     ],
   },
   links: [
-    { label: "Capital", href: "#mkash" },
-    { label: "Events", href: "#events" },
-    { label: "Contact", href: "#contact" },
+    { label: "Siscom events", href: "/events" },
   ],
 } as const;
 
@@ -480,9 +500,9 @@ export const FOOTER = {
     {
       title: "Capital and more",
       links: [
-        { label: "Capital (Mkash)", href: "#mkash" },
+        { label: "Capital (Mkash)", href: "/mkash" },
         { label: "Partner on a new zone", href: "#partner" },
-        { label: "ISP meetups 2027", href: "#events" },
+        { label: "ISP meetups 2027", href: "/events" },
         { label: "FAQ", href: "#faq" },
         { label: "Contact", href: "#contact" },
       ],

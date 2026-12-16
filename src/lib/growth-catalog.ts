@@ -114,7 +114,7 @@ export const GROWTH_PRODUCTS: CatalogProduct[] = [
   },
   {
     id: "fibre",
-    name: "Fibre: dark fibre and L2",
+    name: "Capacity and fibre",
     who: "Backbone, backhaul and last mile",
     desc: "Dark fibre pairs you light yourself, or Layer 2 Ethernet transport between your sites.",
     bullets: [

@@ -206,7 +206,7 @@ export function HowItWorks({ steps }: { steps?: StepInput[] }) {
             From cart to live network in four steps.
           </h2>
           <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.5] text-white/80 sm:text-[16px]">
-            No land title needed. You lease what you use and pay monthly.
+            No collateral needed. You lease what you use and pay monthly.
           </p>
         </div>
 

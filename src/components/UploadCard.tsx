@@ -144,7 +144,7 @@ export function UploadCard() {
             className="mt-1 h-4 w-4 accent-ink"
           />
           <span className="text-[13px] leading-5 text-slate">
-            I consent to Siscom Technologies processing my M-Pesa statement data
+            I consent to Mkash processing my M-Pesa statement data
             solely for credit assessment in accordance with the Kenya Data
             Protection Act (2019).
           </span>

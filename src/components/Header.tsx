@@ -80,10 +80,7 @@ export function Header() {
             {UTIL.requestCall}
           </button>
           <a
-            href="/#events"
-            onClick={(e) => {
-              if (goToHash("#events")) e.preventDefault();
-            }}
+            href="/events"
             className="font-semibold text-white hover:text-[#5ee6ff]"
           >
             {UTIL.meetups}
@@ -120,7 +117,7 @@ export function Header() {
                   {NAV.megaInfra.links.map((link) => (
                     <a
                       key={link.title}
-                      href={`/${link.href}`}
+                      href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                       onClick={(e) => {
                         if (goToHash(link.href)) e.preventDefault();
                         setMega(null);
