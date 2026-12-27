@@ -1,3 +1,4 @@
+import { GrowPaths } from "@/components/site/GrowPaths";
 import { PartnerLogos } from "@/components/site/PartnerLogos";
 import { IspHubBilling } from "@/components/site/IspHubBilling";
 import { Capital } from "@/components/site/Capital";
@@ -5,7 +6,6 @@ import { Portfolio } from "@/components/site/Portfolio";
 import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { InfratechGrid } from "@/components/InfratechGrid";
 import { HowItWorks } from "@/components/HowItWorks";
