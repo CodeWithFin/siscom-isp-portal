@@ -6,7 +6,7 @@ const LOOP_STEPS = [
   {
     id: "01",
     title: "Subscribers pay",
-    note: "Monthly plans billed on WASP.",
+    note: "Monthly plans billed on ISPHub.",
   },
   {
     id: "02",
@@ -28,15 +28,15 @@ const LOOP_STEPS = [
 const FAQS = [
   {
     q: "What is the collateral?",
-    a: "Your collateral is recurring subscriber collections on WASP and Cashia. Facilities are sized to the cash flow you already generate.",
+    a: "Your collateral is recurring subscriber collections on ISPHub and Cashia. Facilities are sized to the cash flow you already generate.",
   },
   {
     q: "How does repayment work?",
     a: "As subscribers pay through Cashia, a portion is deducted at source for the Mkash facility. The rest settles to your wallet automatically.",
   },
   {
-    q: "What is WASP required for?",
-    a: "WASP gives Siscom and Mkash a clean billing history. That data powers scoring, limits, and at-source repayment.",
+    q: "What is ISPHub required for?",
+    a: "ISPHub gives Siscom and Mkash a clean billing history. That data powers scoring, limits, and at-source repayment.",
   },
 ] as const;
 
@@ -50,7 +50,7 @@ export function CashflowGuide() {
         Your collateral is your subscriber cashflow.
       </h2>
       <p className="mt-1.5 max-w-2xl text-[13.5px] leading-[1.5] text-slate">
-        Bill on WASP, collect through Cashia, and repay at source as money
+        Bill on ISPHub, collect through Cashia, and repay at source as money
         lands. Your collections secure the facility.
       </p>
 

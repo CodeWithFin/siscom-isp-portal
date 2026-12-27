@@ -100,7 +100,7 @@ export function GrowthConfirmation({
             financing request.
           </li>
           <li>
-            2. We call or WhatsApp you within 2 business hours to confirm WASP
+            2. We call or WhatsApp you within 2 business hours to confirm ISPHub
             and Cashia onboarding and quote your lease or facility.
           </li>
           <li>

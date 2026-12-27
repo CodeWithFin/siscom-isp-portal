@@ -387,9 +387,9 @@ export const CONTACT = {
     },
     {
       id: "wasp",
-      label: "WASP billing",
+      label: "ISPHub billing",
       request: "demo" as const,
-      hint: "Request a WASP demo. Up to 3 months free when you start.",
+      hint: "Request a ISPHub demo. Up to 3 months free when you start.",
     },
     {
       id: "infratech",
@@ -482,9 +482,9 @@ export const FOOTER = {
 
 export const REQUEST_KINDS = {
   demo: {
-    tag: "WASP demo",
-    title: "Request a WASP demo",
-    sub: "See WASP on your own plans and packages. Up to 3 months free when you start.",
+    tag: "ISPHub demo",
+    title: "Request a ISPHub demo",
+    sub: "See ISPHub on your own plans and packages. Up to 3 months free when you start.",
     extra: {
       k: "subs",
       l: "Active subscribers",
@@ -516,7 +516,7 @@ export const REQUEST_KINDS = {
       o: [
         "ASN and IP space",
         "IP transit",
-        "WASP billing",
+        "ISPHub billing",
         "CA licensing",
         "TESPOK membership",
       ],
@@ -546,7 +546,7 @@ export const REQUEST_KINDS = {
       o: [
         "Digital Infrastructure",
         "Partnering on a new zone",
-        "WASP billing",
+        "ISPHub billing",
         "Infratech",
         "Capital (Mkash)",
         "Something else",

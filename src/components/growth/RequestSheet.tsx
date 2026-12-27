@@ -196,7 +196,7 @@ export function RequestSheet() {
                 <span className="font-medium text-ink">{done.contact}</span> on{" "}
                 <span className="font-medium text-ink">{done.phone}</span>.
                 {done.kind === "demo"
-                  ? " Your free trial of up to 3 months starts when WASP goes live on your network."
+                  ? " Your free trial of up to 3 months starts when ISPHub goes live on your network."
                   : ""}
               </p>
 

@@ -49,9 +49,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Siscom ISP Growth — Infrastructure, WASP Billing & Working Capital",
+  title: "Siscom ISP Growth — Infrastructure, ISPHub Billing & Working Capital",
   description:
-    "Grow your ISP network. Finance infrastructure, run billing on WASP, collect through Cashia, and unlock working capital from KES 100,000 to KES 10 million.",
+    "Grow your ISP network. Finance infrastructure, run billing on ISPHub, collect through Cashia, and unlock working capital from KES 100,000 to KES 10 million.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
