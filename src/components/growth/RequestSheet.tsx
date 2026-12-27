@@ -215,7 +215,30 @@ export function RequestSheet() {
                 </button>
               </div>
 
-              <div className="mt-8 w-full">
+              <div className="mt-8 flex w-full flex-wrap justify-center gap-3">
+                {done.kind === "event" && values.event?.startsWith("Jan 2027") ? (
+                  <a
+                    className="inline-flex min-h-12 items-center rounded-[35px] border border-[#EB1260] px-[22px] text-[14px] font-medium text-ink hover:bg-[#F8E8F0]"
+                    download="siscom-isp-meetup.ics"
+                    href={`data:text/calendar;charset=utf-8,${encodeURIComponent(
+                      [
+                        "BEGIN:VCALENDAR",
+                        "VERSION:2.0",
+                        "PRODID:-//SISCOM//ISP meetups//EN",
+                        "BEGIN:VEVENT",
+                        "UID:isp-meetup-20270126@siscom.tech",
+                        "DTSTAMP:20270101T000000Z",
+                        "DTSTART;VALUE=DATE:20270126",
+                        "SUMMARY:SISCOM ISP meetup",
+                        "LOCATION:PAIX Data Centres",
+                        "END:VEVENT",
+                        "END:VCALENDAR",
+                      ].join("\r\n"),
+                    )}`}
+                  >
+                    Add to calendar
+                  </a>
+                ) : null}
                 <Button type="button" variant="primary" onClick={closeRequest}>
                   Done
                 </Button>
