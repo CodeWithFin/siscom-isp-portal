@@ -9,6 +9,7 @@ import {
 } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
+import "./isp.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -32,7 +33,7 @@ const display = Inter_Tight({
 const hero = Barlow({
   subsets: ["latin"],
   variable: "--font-hero",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const chivo = Chivo_Mono({
@@ -44,7 +45,7 @@ const chivo = Chivo_Mono({
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
