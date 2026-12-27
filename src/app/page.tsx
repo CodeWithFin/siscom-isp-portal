@@ -1,7 +1,6 @@
+import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { QuickStart } from "@/components/QuickStart";
 import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { PartnerCase } from "@/components/PartnerCase";
@@ -21,9 +20,8 @@ export default function HomePage() {
     <GrowthShell>
       <Header />
 
-      <main className="flex-1 min-w-0 overflow-x-clip">
+      <main className="isp flex-1">
         <Hero />
-        <QuickStart />
         <GrowPaths />
         <ApproachSplit />
 
