@@ -1,3 +1,4 @@
+import { Infratech } from "@/components/site/Infratech";
 import { FeaturedDeals } from "@/components/site/FeaturedDeals";
 import { GrowPaths } from "@/components/site/GrowPaths";
 import { PartnerLogos } from "@/components/site/PartnerLogos";
@@ -8,7 +9,6 @@ import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ApproachSplit } from "@/components/ApproachSplit";
-import { InfratechGrid } from "@/components/InfratechGrid";
 import { HowItWorks } from "@/components/HowItWorks";
 import { NewsCampaigns } from "@/components/NewsCampaigns";
 import { Faq } from "@/components/Faq";
@@ -29,10 +29,10 @@ export default function HomePage() {
         <PartnerLogos />
         <GrowPaths />
         <FeaturedDeals />
+        <Infratech />
         <ApproachSplit />
 
 
-        <InfratechGrid />
         <HowItWorks steps={[...HOW.steps]} />
         <NewsCampaigns />
         <Faq />
