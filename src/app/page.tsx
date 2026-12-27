@@ -1,3 +1,4 @@
+import { PartnerLogos } from "@/components/site/PartnerLogos";
 import { IspHubBilling } from "@/components/site/IspHubBilling";
 import { Capital } from "@/components/site/Capital";
 import { Portfolio } from "@/components/site/Portfolio";
@@ -25,6 +26,7 @@ export default function HomePage() {
         <Portfolio />
         <Capital />
         <IspHubBilling />
+        <PartnerLogos />
         <GrowPaths />
         <ApproachSplit />
 
