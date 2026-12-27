@@ -1,59 +1,35 @@
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Header, HeaderSpacer } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { QuickStart } from "@/components/QuickStart";
-import { GrowPaths } from "@/components/GrowPaths";
-import { ApproachSplit } from "@/components/ApproachSplit";
-import { PartnerCase } from "@/components/PartnerCase";
-import { WaspSection } from "@/components/WaspSection";
-import { InfratechGrid } from "@/components/InfratechGrid";
-import { Events2027 } from "@/components/Events2027";
-import { MkashCapital } from "@/components/MkashCapital";
-import { HowItWorks } from "@/components/HowItWorks";
-import { NewsCampaigns } from "@/components/NewsCampaigns";
-import { Faq } from "@/components/Faq";
-import { ContactHelp } from "@/components/ContactHelp";
-import { CatalogueMarketplace } from "@/components/growth/CatalogueMarketplace";
-import { GrowthShell } from "@/components/growth/GrowthShell";
-import { HOW, INFRA } from "@/lib/site-content";
+import { Hero } from "@/components/site/Hero";
+import { Portfolio } from "@/components/site/Portfolio";
+import { Capital } from "@/components/site/Capital";
+import { IspHubBilling } from "@/components/site/IspHubBilling";
+import { PartnerLogos } from "@/components/site/PartnerLogos";
+import { GrowPaths } from "@/components/site/GrowPaths";
+import { FeaturedDeals } from "@/components/site/FeaturedDeals";
+import { Infratech } from "@/components/site/Infratech";
+import { EventsSection } from "@/components/site/EventsSection";
+import { Faq } from "@/components/site/Faq";
+import { ContactBand } from "@/components/site/ContactBand";
 
 export default function HomePage() {
   return (
-    <GrowthShell>
+    <>
       <Header />
-      <HeaderSpacer />
-
-      <main className="flex-1 min-w-0 overflow-x-clip">
+      <main className="isp flex-1">
         <Hero />
-        <QuickStart />
+        <Portfolio />
+        <Capital />
+        <IspHubBilling />
+        <PartnerLogos />
         <GrowPaths />
-        <ApproachSplit />
-
-        <section
-          id="infrastructure"
-          className="scroll-mt-20 border-b border-steel bg-[#f7f7f5] lg:scroll-mt-24"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-            <p className="tech-label text-slate">{INFRA.eyebrow}</p>
-            <h2 className="display-section mt-3 max-w-[18ch]">{INFRA.title}</h2>
-            <div className="mt-8 sm:mt-10">
-              <CatalogueMarketplace />
-            </div>
-          </div>
-        </section>
-
-        <PartnerCase />
-        <WaspSection />
-        <InfratechGrid />
-        <Events2027 />
-        <MkashCapital />
-        <HowItWorks steps={[...HOW.steps]} />
-        <NewsCampaigns />
+        <FeaturedDeals />
+        <Infratech />
+        <EventsSection />
         <Faq />
-        <ContactHelp />
+        <ContactBand />
       </main>
-
       <Footer />
-    </GrowthShell>
+    </>
   );
 }

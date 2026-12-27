@@ -36,6 +36,9 @@ services:
       CUSTOMER_CARE_PHONE: ${CUSTOMER_CARE_PHONE:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       FROM_EMAIL: ${FROM_EMAIL:-noreply@siscom.tech}
+      TILIL_API_KEY: ${TILIL_API_KEY:-}
+      TILIL_SHORTCODE: ${TILIL_SHORTCODE:-SISCOM TECH}
+      SMS_ENDPOINT: ${SMS_ENDPOINT:-https://api.tililtech.com/sms/v3/sendsms}
     depends_on:
       db:
         condition: service_healthy

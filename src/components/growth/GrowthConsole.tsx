@@ -84,7 +84,7 @@ export function GrowthConsole({
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
         <h1 className="text-[22px] font-semibold text-ink">Product not found</h1>
-        <Button href="/#infrastructure" variant="primary" className="mt-6">
+        <Button href="/#infra" variant="primary" className="mt-6">
           Browse infrastructure
         </Button>
       </div>
@@ -184,11 +184,11 @@ export function GrowthConsole({
   function onBack() {
     setError("");
     if (isConfig) {
-      router.push("/#infrastructure");
+      router.push("/#infra");
       return;
     }
     if (checkoutStep === 0) {
-      router.push("/#infrastructure");
+      router.push("/#infra");
       return;
     }
     setCheckoutStep(checkoutStep - 1);
@@ -254,7 +254,7 @@ export function GrowthConsole({
             SISCOM <span className="text-siscom">CONFIGURE</span>
           </p>
           <Button
-            href="/#infrastructure"
+            href="/#infra"
             variant="outline"
             className="!min-h-9 !px-4 !text-[13px]"
           >
@@ -391,7 +391,7 @@ export function GrowthConsole({
                     <button
                       type="button"
                       className="font-semibold text-siscom underline"
-                      onClick={() => router.push("/#infrastructure")}
+                      onClick={() => router.push("/#infra")}
                     >
                       Browse infrastructure
                     </button>

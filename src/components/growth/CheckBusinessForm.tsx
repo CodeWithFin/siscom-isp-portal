@@ -52,7 +52,6 @@ export function CheckBusinessForm() {
   function onContinue() {
     const need: (keyof WcBiz)[] = [
       "name",
-      "ca",
       "contact",
       "phone",
       "email",
@@ -108,8 +107,8 @@ export function CheckBusinessForm() {
             />
           </Field>
           <Field
-            label="CA licence number"
-            hint="Required before a loan is disbursed."
+            label="CA licence number (optional)"
+            hint="You can add this later, but it is needed before a loan is disbursed."
             bad={bad.includes("ca")}
           >
             <input

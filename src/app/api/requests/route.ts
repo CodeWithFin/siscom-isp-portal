@@ -3,7 +3,7 @@ import { z } from "zod";
 import { query } from "@/lib/db";
 import { generateGrowthRef } from "@/lib/growth-catalog";
 import { normalizeKenyanPhone } from "@/lib/format";
-import { notifyGrowthApplication } from "@/lib/notifications";
+import { notifyGrowthApplication, sendRequestSms } from "@/lib/notifications";
 
 export const runtime = "nodejs";
 
@@ -60,6 +60,11 @@ export async function POST(request: Request) {
       data.isp.notes ? ` · ${data.isp.notes.trim()}` : ""
     }`;
 
+    // Map request kinds to the two DB-allowed kind values; store the actual
+    // request kind inside the items JSON so it isn't lost.
+    const dbKind =
+      data.kind === "infratech" ? "INFRASTRUCTURE" : "BILLING_FINANCE";
+
     const insert = await query<{
       id: string;
       reference_code: string;
@@ -72,18 +77,17 @@ export async function POST(request: Request) {
         monthly_collections, indicative_limit,
         items, financing, access_finance, consent
       ) VALUES (
-        $1,$2,$3,
-        $4,'—','—',$5,
+        $1,$2,'NEW',
+        $3,'—','—',$4,
         0,0,'—','—',
-        $6,$7,$8,$9,
+        $5,$6,$7,$8,
         0,0,
-        $10::jsonb,NULL,false,$11::jsonb
+        $9::jsonb,NULL,false,$10::jsonb
       )
       RETURNING id, reference_code`,
       [
         referenceCode,
-        `REQUEST_${data.kind.toUpperCase()}`,
-        data.status.toUpperCase().replace(/\s+/g, "_"),
+        dbKind,
         data.isp.name.trim(),
         data.isp.county.trim(),
         data.isp.contact.trim(),
@@ -99,21 +103,29 @@ export async function POST(request: Request) {
             plan: "Request",
           },
         ]),
-        JSON.stringify({ data: true, kind: data.kind }),
+        JSON.stringify({ data: true, kind: data.kind, label: data.status }),
       ],
     );
 
     const row = insert.rows[0];
 
-    await notifyGrowthApplication({
-      referenceCode: row.reference_code,
-      ispName: data.isp.name,
-      contactName: data.isp.contact,
-      phoneNumber: phone,
-      itemCount: 0,
-      financingAmount: null,
-      county: data.isp.county,
-    });
+    await Promise.all([
+      notifyGrowthApplication({
+        referenceCode: row.reference_code,
+        ispName: data.isp.name,
+        contactName: data.isp.contact,
+        phoneNumber: phone,
+        itemCount: 0,
+        financingAmount: null,
+        county: data.isp.county,
+      }),
+      sendRequestSms({
+        contactName: data.isp.contact,
+        phoneNumber: phone,
+        referenceCode: row.reference_code,
+        statusLabel: data.detailLabel,
+      }),
+    ]);
 
     return NextResponse.json({
       referenceCode: row.reference_code,

@@ -19,7 +19,7 @@ const bodySchema = z.object({
   isp: z.object({
     name: z.string().min(2).max(255),
     reg: z.string().min(2).max(120),
-    ca: z.string().min(2).max(120),
+    ca: z.string().trim().max(120),
     county: z.string().min(2).max(80),
     subs: z.number().positive(),
     arpu: z.number().positive(),
@@ -118,7 +118,7 @@ export async function POST(request: Request) {
         kind === "BF" ? "BILLING_FINANCE" : "INFRASTRUCTURE",
         data.isp.name,
         data.isp.reg,
-        data.isp.ca,
+        data.isp.ca || "—",
         data.isp.county,
         data.isp.subs,
         data.isp.arpu,

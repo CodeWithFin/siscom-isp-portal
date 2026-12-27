@@ -1,7 +1,7 @@
 import { query } from "@/lib/db";
 
 export async function getAdminStats() {
-  const [assessments, applications, money] = await Promise.all([
+  const [assessments, applications, money, growth] = await Promise.all([
     query<{
       total: string;
       qualified: string;
@@ -39,11 +39,19 @@ export async function getAdminStats() {
        FROM loan_applications la
        JOIN assessments a ON a.id = la.assessment_id`,
     ),
+    query<{ total: string; new_count: string; today: string }>(
+      `SELECT
+         COUNT(*)::text AS total,
+         COUNT(*) FILTER (WHERE status = 'NEW')::text AS new_count,
+         COUNT(*) FILTER (WHERE created_at >= CURRENT_DATE)::text AS today
+       FROM growth_applications`,
+    ),
   ]);
 
   const a = assessments.rows[0];
   const app = applications.rows[0];
   const m = money.rows[0];
+  const g = growth.rows[0];
 
   return {
     assessmentsTotal: Number(a?.total ?? 0),
@@ -58,6 +66,9 @@ export async function getAdminStats() {
     converted: Number(a?.converted ?? 0),
     requestedSum: Number(m?.requested_sum ?? 0),
     qualifiedSum: Number(m?.qualified_sum ?? 0),
+    growthTotal: Number(g?.total ?? 0),
+    growthNew: Number(g?.new_count ?? 0),
+    growthToday: Number(g?.today ?? 0),
   };
 }
 
