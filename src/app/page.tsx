@@ -1,3 +1,4 @@
+import { EventsSection } from "@/components/site/EventsSection";
 import { Infratech } from "@/components/site/Infratech";
 import { FeaturedDeals } from "@/components/site/FeaturedDeals";
 import { GrowPaths } from "@/components/site/GrowPaths";
@@ -30,6 +31,7 @@ export default function HomePage() {
         <GrowPaths />
         <FeaturedDeals />
         <Infratech />
+        <EventsSection />
         <ApproachSplit />
 
 

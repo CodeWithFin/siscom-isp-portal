@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Events2027 } from "@/components/Events2027";
+import { EventsSection } from "@/components/site/EventsSection";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 
 export const metadata: Metadata = {
@@ -13,8 +13,8 @@ export default function EventsPage() {
   return (
     <GrowthShell>
       <Header />
-      <main className="flex-1 min-w-0 overflow-x-clip">
-        <Events2027 />
+      <main className="isp flex-1">
+        <EventsSection standalone />
       </main>
       <Footer />
     </GrowthShell>
