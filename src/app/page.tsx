@@ -1,3 +1,4 @@
+import { IspHubBilling } from "@/components/site/IspHubBilling";
 import { Capital } from "@/components/site/Capital";
 import { Portfolio } from "@/components/site/Portfolio";
 import { Hero } from "@/components/site/Hero";
@@ -5,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
-import { WaspSection } from "@/components/WaspSection";
 import { InfratechGrid } from "@/components/InfratechGrid";
 import { HowItWorks } from "@/components/HowItWorks";
 import { NewsCampaigns } from "@/components/NewsCampaigns";
@@ -24,6 +24,7 @@ export default function HomePage() {
         <Hero />
         <Portfolio />
         <Capital />
+        <IspHubBilling />
         <GrowPaths />
         <ApproachSplit />
 
@@ -40,7 +41,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <WaspSection />
         <InfratechGrid />
         <HowItWorks steps={[...HOW.steps]} />
         <NewsCampaigns />
