@@ -416,61 +416,28 @@ export const NAV = {
   megaInfra: {
     label: "Digital Infrastructure",
     links: [
-      {
-        title: "Data centre colocation",
-        sub: "Racks, power and cross-connects",
-        href: "#infrastructure",
-      },
-      {
-        title: "Towerco",
-        sub: "Tower and rooftop space for your radios",
-        href: "#infrastructure",
-      },
-      {
-        title: "KPLC pole attachment",
-        sub: "Aerial fibre on authorised routes",
-        href: "#infrastructure",
-      },
-      {
-        title: "Capacity and fibre",
-        sub: "Dark fibre pairs and Layer 2 transport",
-        href: "#infrastructure",
-      },
-      {
-        title: "Network nodes",
-        sub: "MikroTik, Juniper, Cisco and more",
-        href: "#infrastructure",
-      },
-      {
-        title: "Partner on a new zone",
-        sub: "Joint ventures for universities and hotspots",
-        href: "#partner",
-      },
+      { title: "Data centre colocation", sub: "Racks, power, cross-connects", href: "/#infra" },
+      { title: "Towerco", sub: "Space for your radios", href: "/#infra" },
+      { title: "KPLC pole attachment", sub: "Authorised aerial fibre", href: "/#infra" },
+      { title: "Fibre: dark fibre and L2", sub: "Pairs and L2 transport", href: "/#infra" },
+      { title: "Network nodes", sub: "MikroTik, Juniper, Cisco and more", href: "/#infra" },
+      { title: "Partner on a new zone", sub: "Joint venture with SISCOM", href: "/#portfolio" },
     ],
   },
   megaInfratech: {
     label: "Infratech",
     links: [
-      { title: "WASP billing", sub: "Up to 3 months free", href: "#wasp" },
-      {
-        title: "IP transit",
-        sub: "1 to 10 Gbps upstream",
-        href: "#infratech",
-      },
-      {
-        title: "ASN and IP space",
-        sub: "Your own AS number and prefixes",
-        href: "#infratech",
-      },
-      {
-        title: "CA licensing and TESPOK",
-        sub: "Get licensed and connected",
-        href: "#infratech",
-      },
+      { title: "ISPHub billing", sub: "Up to 3 months free", href: "/#billing" },
+      { title: "IP transit", sub: "1 to 10 Gbps upstream", href: "/#infratech" },
+      { title: "ASN and IP space", sub: "Your own ASN and prefixes", href: "/#infratech" },
+      { title: "CA licensing and TESPOK", sub: "Get licensed and connected", href: "/#infratech" },
     ],
   },
   links: [
-    { label: "Siscom events", href: "/events" },
+    { label: "Capital", href: "/#capital" },
+    { label: "ISPHub", href: "/#billing" },
+    { label: "Events", href: "/#events" },
+    { label: "Contact", href: "/#contact" },
   ],
 } as const;
 

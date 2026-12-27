@@ -1,5 +1,5 @@
 import { Footer } from "@/components/Footer";
-import { Header, HeaderSpacer } from "@/components/Header";
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { QuickStart } from "@/components/QuickStart";
 import { GrowPaths } from "@/components/GrowPaths";
@@ -20,7 +20,6 @@ export default function HomePage() {
   return (
     <GrowthShell>
       <Header />
-      <HeaderSpacer />
 
       <main className="flex-1 min-w-0 overflow-x-clip">
         <Hero />

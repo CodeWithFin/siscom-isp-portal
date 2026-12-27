@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { AnnouncementStrip } from "@/components/AnnouncementStrip";
 import { Footer } from "@/components/Footer";
-import { Header, HeaderSpacer } from "@/components/Header";
+import { Header } from "@/components/Header";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 import { GrowthConfirmation } from "@/components/growth/GrowthConfirmation";
 import { query } from "@/lib/db";
@@ -42,7 +42,6 @@ export default async function GrowthConfirmationPage({
   return (
     <GrowthShell>
       <Header />
-      <HeaderSpacer />
       <AnnouncementStrip />
       <main className="min-w-0 flex-1 overflow-x-clip">
         <GrowthConfirmation
