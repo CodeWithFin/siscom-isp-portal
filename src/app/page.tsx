@@ -1,3 +1,4 @@
+import { Capital } from "@/components/site/Capital";
 import { Portfolio } from "@/components/site/Portfolio";
 import { Hero } from "@/components/site/Hero";
 import { Footer } from "@/components/Footer";
@@ -6,7 +7,6 @@ import { GrowPaths } from "@/components/GrowPaths";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { WaspSection } from "@/components/WaspSection";
 import { InfratechGrid } from "@/components/InfratechGrid";
-import { MkashCapital } from "@/components/MkashCapital";
 import { HowItWorks } from "@/components/HowItWorks";
 import { NewsCampaigns } from "@/components/NewsCampaigns";
 import { Faq } from "@/components/Faq";
@@ -23,6 +23,7 @@ export default function HomePage() {
       <main className="isp flex-1">
         <Hero />
         <Portfolio />
+        <Capital />
         <GrowPaths />
         <ApproachSplit />
 
@@ -41,7 +42,6 @@ export default function HomePage() {
 
         <WaspSection />
         <InfratechGrid />
-        <MkashCapital />
         <HowItWorks steps={[...HOW.steps]} />
         <NewsCampaigns />
         <Faq />
