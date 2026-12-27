@@ -1,3 +1,4 @@
+import { Faq } from "@/components/site/Faq";
 import { EventsSection } from "@/components/site/EventsSection";
 import { Infratech } from "@/components/site/Infratech";
 import { FeaturedDeals } from "@/components/site/FeaturedDeals";
@@ -12,7 +13,6 @@ import { Header } from "@/components/Header";
 import { ApproachSplit } from "@/components/ApproachSplit";
 import { HowItWorks } from "@/components/HowItWorks";
 import { NewsCampaigns } from "@/components/NewsCampaigns";
-import { Faq } from "@/components/Faq";
 import { ContactHelp } from "@/components/ContactHelp";
 import { GrowthShell } from "@/components/growth/GrowthShell";
 import { HOW } from "@/lib/site-content";
